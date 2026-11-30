@@ -4,7 +4,7 @@ A single-file HTML5 Halloween mini-game for **Kiroween 2026 (Costume Contest)**.
 Play as A Yu: coax Xiao Cu, a jealous vinegar-jar spirit, through 6 haunted-house
 scenes on Halloween night. One run takes 2–3 minutes.
 
-Current version: **v5.1** — bilingual EN/ZH UI, JSON scenario packs, pure-CSS
+Current version: **v5.2** — bilingual EN/ZH UI, JSON scenario packs, pure-CSS
 atmosphere layer; independently verified 39/39 in both languages.
 
 ## How to play

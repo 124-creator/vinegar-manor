@@ -2,10 +2,10 @@
 
 > Unified spec — single source of truth at repo-root `/.kiro/` (merged 2026-11-30
 > from Muse line + Gemini line; supersedes both prior `spec.md` versions).
-> Baseline: `index-merged.html` v5.1 (155,934 bytes, 39/39 acceptance checks passed
+> Baseline: `index-merged.html` v5.2 (160,553 bytes, 39/39 acceptance checks passed
 > in Chinese AND in English, plus scenario-pack 32/32 and XSS probes passed).
-> Round 4 review: `ROUND4-VERIFY.md` (1 P2 + 3 P3 nits) → Gemini v5.1, all fixed;
-> v5.1 review: `ROUND4-VERIFY-V51.md` (4/4 fixes measured, 39/39 ZH + 39/39 EN).
+> Round 5 review: `ROUND5-VERIFY-V52.md` (5/5 player-perspective fixes measured,
+> 39/39 ZH + 39/39 EN, sticky-HUD overlap fixed).
 
 ## Product
 Single-file HTML5 mini-game (`index.html`, zero external requests, playable offline).
@@ -55,6 +55,16 @@ options). Home explains the culture hook: In Chinese, "drinking vinegar"
   ZH 616–656px (mobile stage capped at 116px, compact top bar/HUD/bubbles);
   `#freeSend` and `#freeInput` are ≥40px in both languages. Desktop layout
   unaffected (stage 250px at 1280×900).
+- Resolution screen (v5.2, player-first): shows the reaction line + true
+  translation + next-scene button by default; the coaxing lesson is collapsed
+  behind a "💡 为什么这招管用 ▸" / "💡 Why this works ▸" toggle (full text kept
+  in DOM, expands on tap, auto-collapses on scene change). Desktop keyboard
+  hint (1/2/3 + Enter) is hidden on mobile (≤560px / touch), kept on desktop.
+  The HUD rules line shows in full only on scene 1; scenes 2–6 collapse it
+  behind a "? 规则" / "? Rules" button (hell mode keeps live free-text X/2
+  and 🛡️免死 status). The sticky HUD card is 100% opaque solid #120b2a,
+  z-index 40, flat top edge — scrolled content never shows through it.
+  Home start button sits at 500–546px on 390×844 (ZH), visible at first glance.
 - Rival verdict is mode-aware (`rankScoreOf`: hell +10 weight): a hell SSS beats
   a normal-mode code; a normal SSS cannot beat a hell code. `rivalTargetText`
   explains the mode requirement upfront.
