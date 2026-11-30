@@ -14,14 +14,14 @@ Includes a Hell Mode (meter starts at 80, 10 seconds per round, timeout = instan
 
 ## How I built it with Kiro
 
-Spec-driven development, the Kiro way: the project is organized around `/.kiro/` — `spec.md` (the full design: 6 scenes, scoring rules, ranks, hell mode, 7 acceptance gates), `steering/` (character notes for Xiao Cu and A Yu, neon-night art style), and `tasks.md` (the remaining work list). The game was implemented against that spec and verified gate by gate (50 automated checks in headless Chromium: full playthroughs, exact scoring, free-text scoring, hell-mode timer, zero network requests, zero console errors).
+Spec-driven development, the Kiro way: the project is organized around `/.kiro/` — `spec.md` (the full design: 6 scenes, scoring rules, ranks, hell mode, 7 acceptance gates), `steering/` (character notes for Xiao Cu and A Yu, neon-night art style), and `tasks.md` (the remaining work list). The game was implemented against that spec and verified gate by gate (42 automated checks in headless Chromium for v5.3: full playthroughs, exact scoring, free-text scoring, hell-mode timer, cold-war path, challenge-code round-trip, zero network requests, zero console errors).
 
 ## Tech
 
-- One `index.html`, 36 KB, zero external requests — no font CDN, no images, no third-party JS. Everything is inline SVG/CSS/JS. Opens offline, on mobile and desktop.
+- One `index.html`, 568 KB, zero external requests — no font CDN, no third-party JS. Opens offline, on mobile and desktop. The 7 scene backgrounds are AI-generated cinematic WebP images (empty sets, no people) inlined as data URIs; Xiao Cu, A Yu and all interactive art are original inline SVG; all styling is inline CSS and all logic is inline JS.
 - Free-text scoring runs on a local lexicon — no server, no API calls, no data leaves the browser.
 - Xiao Cu and A Yu are my own original characters from my Douyin series "小醋 × 阿屿".
 
 ## Originality
 
-This game was built from scratch for Kiroween 2026. All code, art, and copy are new. The design approach is informed by my earlier relationship-sim game, but no code or copy was reused from it.
+This game was built from scratch for Kiroween 2026. All code, art, and copy are new. The 7 scene background images were AI-generated for this game (empty Halloween sets with no people in frame); the two lead characters and all interactive art are hand-built original SVG. The design approach is informed by my earlier relationship-sim game, but no code or copy was reused from it.

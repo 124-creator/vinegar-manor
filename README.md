@@ -4,8 +4,7 @@ A single-file HTML5 Halloween mini-game for **Kiroween 2026 (Costume Contest)**.
 Play as A Yu: coax Xiao Cu, a jealous vinegar-jar spirit, through 6 haunted-house
 scenes on Halloween night. One run takes 2–3 minutes.
 
-Current version: **v5.2** — bilingual EN/ZH UI, JSON scenario packs, pure-CSS
-atmosphere layer; independently verified 39/39 in both languages.
+Current version: **v5.3** — bilingual EN/ZH UI, JSON scenario packs, cinematic 3D stage photos; independently verified 42/42 checks (both languages, mobile + desktop).
 
 ## How to play
 - Each scene gives you 3 replies — pick one — or type your own line in the
@@ -28,8 +27,7 @@ Works in any modern browser on mobile and desktop. Sound effects are
 optional WebAudio blips, off by default.
 
 ## Tech notes
-- One file, zero external requests: no font CDN, no images, no third-party JS.
-  All art is inline SVG; all styling is inline CSS; all logic is inline JS.
+- One file, zero external requests: no font CDN, no third-party JS. The 7 scene backgrounds are AI-generated cinematic WebP images (empty sets, no people in frame) inlined as data URIs; the two leads Xiao Cu × A Yu and all dynamic interaction are original inline SVG. All styling is inline CSS; all logic is inline JS.
 - No backend, no accounts, no tracking. Achievements and best rank persist
   in `localStorage` only.
 - Kiro project layout: design spec in `.kiro/spec.md`, character and art-style
@@ -45,5 +43,4 @@ optional WebAudio blips, off by default.
   input + a meter + true translation + ranks + challenge code) is the creator's
   own proven game loop, reused as a design pattern — the implementation and
   the words are all new.
-- **New mechanics:** hell mode with a per-round timer, 7 achievements, and a
-  Halloween neon visual style built from scratch in inline SVG.
+- **New mechanics:** hell mode with a per-round timer, 7 achievements, and cinematic 3D stage photos (AI-generated depth backgrounds with the original SVG characters composited on top).
