@@ -1,0 +1,3113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>醋坛鬼屋 · Vinegar Manor — Kiroween 2026</title>
+<style>
+  :root {
+    --bg-deep: #090616;
+    --bg-mid: #140e2c;
+    --bg-card: rgba(24, 17, 50, 0.88);
+    --bg-card-solid: #181132;
+    --border-neon: rgba(255, 165, 76, 0.32);
+    --border-pink: rgba(255, 95, 162, 0.42);
+    --gold: #ffd166;
+    --orange: #ff8c42;
+    --pink: #ff5fa2;
+    --cyan: #5ce1e6;
+    --blue: #58a6ff;
+    --green: #4ade80;
+    --danger: #ff3b5c;
+    --text-main: #f6f2ff;
+    --text-sub: #c4b8e2;
+    --text-dim: #8f82b3;
+    --radius: 18px;
+    --shadow-glow: 0 12px 36px rgba(0, 0, 0, 0.55), 0 0 24px rgba(255, 95, 162, 0.12);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background: radial-gradient(circle at 20% 10%, #24144a 0%, #100a26 48%, #070411 100%);
+    color: var(--text-main);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    line-height: 1.55;
+  }
+
+  html { overflow-x: hidden; } /* Merged: html only — overflow-x:hidden on body breaks sticky HUD */
+
+  /* Ambient floating Halloween backdrop */
+  .bg-fx {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .bg-moon {
+    position: absolute;
+    top: -40px;
+    right: -30px;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 209, 102, 0.22) 0%, rgba(255, 140, 66, 0.08) 45%, transparent 72%);
+    filter: blur(4px);
+  }
+  .bg-mist {
+    position: absolute;
+    bottom: -60px;
+    left: -10%;
+    width: 120%;
+    height: 180px;
+    background: radial-gradient(ellipse at center, rgba(139, 92, 246, 0.22) 0%, transparent 70%);
+    animation: mistFloat 9s ease-in-out infinite alternate;
+  }
+  @keyframes mistFloat {
+    from { transform: translateX(-2%) translateY(0); opacity: 0.7; }
+    to { transform: translateX(2%) translateY(-10px); opacity: 1; }
+  }
+
+  #app {
+    position: relative;
+    z-index: 1;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 18px 16px 36px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  /* Top Header & Controls */
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .badge-event {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+    background: rgba(255, 209, 102, 0.12);
+    border: 1px solid rgba(255, 209, 102, 0.35);
+    text-transform: uppercase;
+  }
+  .top-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .pill-btn {
+    appearance: none;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--text-main);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+  }
+  .pill-btn:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: var(--gold);
+  }
+  .pill-btn:active {
+    transform: scale(0.96);
+  }
+  .pill-btn.active {
+    background: rgba(255, 209, 102, 0.18);
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  /* Cards */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-neon);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow-glow);
+    backdrop-filter: blur(8px);
+    margin-bottom: 14px;
+  }
+  .card-dark {
+    background: #070510;
+    border: 1.5px solid rgba(255, 209, 102, 0.48);
+  }
+
+  /* Hero Title */
+  .hero-title {
+    text-align: center;
+    margin: 4px 0 6px;
+    font-size: clamp(32px, 6vw, 46px);
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    background: linear-gradient(90deg, #ffd166 0%, #ff8c42 48%, #ff5fa2 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 3px 14px rgba(255, 95, 162, 0.3));
+  }
+  .hero-sub {
+    text-align: center;
+    margin: 0 0 12px;
+    font-size: 14px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    font-weight: 700;
+  }
+  .hero-lead {
+    text-align: center;
+    margin: 0 auto 16px;
+    max-width: 560px;
+    color: var(--text-sub);
+    font-size: 15px;
+  }
+
+  /* Keyword accents */
+  .kw-gold { color: var(--gold); font-weight: 800; }
+  .kw-pink { color: var(--pink); font-weight: 800; }
+  .kw-cyan { color: var(--cyan); font-weight: 800; }
+  .kw-orange { color: var(--orange); font-weight: 800; }
+  .kw-danger { color: var(--danger); font-weight: 800; }
+
+  /* SVG Stage */
+  .stage-wrap {
+    position: relative;
+    width: 100%;
+    border-radius: 16px;
+    overflow: hidden;
+    background: linear-gradient(180deg, #160d33 0%, #241242 58%, #120921 100%);
+    border: 1px solid rgba(255, 209, 102, 0.24);
+    margin-bottom: 14px;
+  }
+  .stage-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 250px;
+  }
+  .stage-caption {
+    padding: 8px 14px 10px;
+    background: linear-gradient(180deg, rgba(13, 7, 32, 0.85), rgba(7, 4, 17, 0.96));
+    border-top: 1px solid rgba(255, 209, 102, 0.16);
+    text-align: center;
+    font-size: clamp(14px, 2.4vw, 17px);
+    font-weight: 900;
+    color: #ffffff;
+    text-shadow:
+      -2px -2px 0 #090616,
+       2px -2px 0 #090616,
+      -2px  2px 0 #090616,
+       2px  2px 0 #090616,
+       0px  3px 10px rgba(0, 0, 0, 0.9);
+    letter-spacing: 0.03em;
+  }
+
+  /* SVG animations */
+  @keyframes floatSlow {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+  }
+  @keyframes bubbleRise {
+    0% { transform: translateY(8px) scale(0.75); opacity: 0; }
+    35% { opacity: 0.95; }
+    100% { transform: translateY(-20px) scale(1.15); opacity: 0; }
+  }
+  @keyframes shakeHard {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    20% { transform: translate(-4px, 1px) rotate(-1.5deg); }
+    40% { transform: translate(4px, -1px) rotate(1.5deg); }
+    60% { transform: translate(-3px, 1px) rotate(-1deg); }
+    80% { transform: translate(3px, 0) rotate(1deg); }
+  }
+  .anim-float { animation: floatSlow 3.2s ease-in-out infinite; }
+  .anim-bubble-1 { animation: bubbleRise 2.1s ease-in infinite; }
+  .anim-bubble-2 { animation: bubbleRise 1.7s ease-in 0.6s infinite; }
+  .anim-bubble-3 { animation: bubbleRise 1.4s ease-in 1.1s infinite; }
+  .anim-bubble-fast { animation: bubbleRise 0.85s ease-in infinite; }
+  .anim-shake { animation: shakeHard 0.42s ease-in-out; }
+
+  /* Mode Selector */
+  .mode-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .mode-card {
+    position: relative;
+    padding: 14px 14px 12px;
+    border-radius: 14px;
+    border: 1.5px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.04);
+    cursor: pointer;
+    text-align: left;
+    color: var(--text-main);
+    transition: border-color 0.18s ease, background 0.18s ease, transform 0.15s ease;
+  }
+  .mode-card:hover {
+    border-color: rgba(255, 209, 102, 0.6);
+    transform: translateY(-1px);
+  }
+  .mode-card.selected {
+    border-color: var(--gold);
+    background: rgba(255, 209, 102, 0.12);
+    box-shadow: 0 0 18px rgba(255, 209, 102, 0.16);
+  }
+  .mode-card.hell.selected {
+    border-color: var(--danger);
+    background: rgba(255, 59, 92, 0.14);
+    box-shadow: 0 0 18px rgba(255, 59, 92, 0.22);
+  }
+  .mode-name {
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .mode-tag {
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.12);
+  }
+  .mode-desc {
+    font-size: 13px;
+    color: var(--text-sub);
+    margin: 0;
+  }
+
+  /* Primary Buttons */
+  .btn-primary {
+    width: 100%;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 14px;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: #160925;
+    background: linear-gradient(90deg, #ffd166 0%, #ff8c42 52%, #ff5fa2 100%);
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(255, 95, 162, 0.28);
+    transition: transform 0.15s ease, filter 0.15s ease;
+  }
+  .btn-primary:hover { filter: brightness(1.06); transform: translateY(-1px); }
+  .btn-primary:active { transform: scale(0.98); }
+
+  .btn-secondary {
+    width: 100%;
+    padding: 12px 18px;
+    border: 1.5px solid rgba(255, 255, 255, 0.22);
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-main);
+    background: rgba(255, 255, 255, 0.06);
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: var(--cyan);
+  }
+  .btn-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  /* How-to Collapsible */
+  .how-box {
+    margin-top: 12px;
+    padding: 14px;
+    border-radius: 12px;
+    background: rgba(9, 6, 22, 0.65);
+    border: 1px dashed rgba(92, 225, 230, 0.4);
+    font-size: 13.5px;
+    color: var(--text-sub);
+  }
+  .how-box ul {
+    margin: 6px 0 0;
+    padding-left: 18px;
+  }
+  .how-box li { margin-bottom: 4px; }
+  .hidden { display: none !important; }
+
+  /* Rank & Achievement Grids */
+  .section-h {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--gold);
+    letter-spacing: 0.06em;
+    margin: 0 0 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .rank-pills {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .rank-pill {
+    padding: 8px 6px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    text-align: center;
+  }
+  .rank-pill strong {
+    display: block;
+    font-size: 15px;
+    color: var(--gold);
+  }
+  .rank-pill span {
+    font-size: 11px;
+    color: var(--text-sub);
+  }
+  .ach-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .ach-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 9px 10px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    opacity: 0.62;
+  }
+  .ach-item.unlocked {
+    opacity: 1;
+    border-color: rgba(255, 209, 102, 0.52);
+    background: rgba(255, 209, 102, 0.1);
+  }
+  .ach-item.fresh {
+    border-color: var(--pink);
+    box-shadow: 0 0 14px rgba(255, 95, 162, 0.25);
+  }
+  .ach-star {
+    font-size: 16px;
+    line-height: 1.2;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+  .ach-name {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .ach-new {
+    font-size: 10px;
+    padding: 1px 5px;
+    border-radius: 999px;
+    background: var(--pink);
+    color: #fff;
+    font-weight: 700;
+  }
+  .ach-desc {
+    font-size: 11.5px;
+    color: var(--text-sub);
+    margin-top: 2px;
+  }
+
+  /* Vinegar Meter HUD */
+  .hud-card {
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    background: rgba(17, 11, 38, 0.94);
+    border: 1px solid rgba(255, 140, 66, 0.38);
+    border-radius: 16px;
+  }
+  .hud-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .scene-step {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--cyan);
+  }
+  .vinegar-readout {
+    font-size: 16px;
+    font-weight: 900;
+  }
+  .v-low { color: var(--green); }
+  .v-mid { color: var(--gold); }
+  .v-high { color: var(--orange); }
+  .v-crit { color: var(--danger); }
+
+  .meter-track {
+    position: relative;
+    height: 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .meter-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease;
+  }
+  .meter-fill.v-low { background: linear-gradient(90deg, #34d399, #5ce1e6); }
+  .meter-fill.v-mid { background: linear-gradient(90deg, #ffd166, #ff9f43); }
+  .meter-fill.v-high { background: linear-gradient(90deg, #ff8c42, #ff5fa2); }
+  .meter-fill.v-crit { background: linear-gradient(90deg, #ff3b5c, #ff1744); }
+
+  .hud-hint {
+    margin-top: 6px;
+    font-size: 11.5px;
+    color: var(--text-dim);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  /* Hell Mode Timer */
+  .timer-wrap {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px dashed rgba(255, 59, 92, 0.35);
+  }
+  .timer-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--danger);
+    margin-bottom: 5px;
+  }
+  .timer-track {
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(255, 59, 92, 0.16);
+    overflow: hidden;
+  }
+  .timer-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, #ff3b5c, #ff8c42);
+    transition: width 0.1s linear;
+  }
+
+  /* Scene Story & Dialogue Bubbles */
+  .scene-title {
+    margin: 0 0 8px;
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--gold);
+  }
+  .story-text {
+    margin: 0 0 12px;
+    font-size: 15px;
+    color: var(--text-main);
+  }
+  .bubble-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .bubble {
+    padding: 10px 14px;
+    border-radius: 14px;
+    font-size: 14px;
+    line-height: 1.5;
+    position: relative;
+  }
+  .bubble-ayu {
+    background: rgba(88, 166, 255, 0.16);
+    border: 1px solid rgba(88, 166, 255, 0.45);
+    color: #e6f2ff;
+    align-self: flex-start;
+    max-width: 94%;
+  }
+  .bubble-cu {
+    background: rgba(255, 95, 162, 0.16);
+    border: 1px solid rgba(255, 95, 162, 0.48);
+    color: #ffeaf4;
+    align-self: flex-end;
+    max-width: 94%;
+  }
+  .bubble-who {
+    font-size: 11.5px;
+    font-weight: 800;
+    margin-bottom: 2px;
+    display: block;
+    opacity: 0.9;
+  }
+
+  /* Choices */
+  .prompt-q {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--cyan);
+    margin: 4px 0 10px;
+  }
+  .choice-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .choice-btn {
+    width: 100%;
+    text-align: left;
+    padding: 13px 15px;
+    border-radius: 14px;
+    border: 1.5px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-main);
+    font-size: 14.5px;
+    line-height: 1.48;
+    cursor: pointer;
+    transition: transform 0.14s ease, border-color 0.16s ease, background 0.16s ease;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .choice-btn:hover:not(:disabled) {
+    border-color: var(--gold);
+    background: rgba(255, 209, 102, 0.11);
+    transform: translateY(-1px);
+  }
+  .choice-btn:disabled {
+    cursor: default;
+    opacity: 0.65;
+  }
+  .choice-btn.picked-good {
+    opacity: 1;
+    border-color: var(--green);
+    background: rgba(74, 222, 128, 0.14);
+  }
+  .choice-btn.picked-mid {
+    opacity: 1;
+    border-color: var(--orange);
+    background: rgba(255, 140, 66, 0.16);
+  }
+  .choice-btn.picked-bad {
+    opacity: 1;
+    border-color: var(--danger);
+    background: rgba(255, 59, 92, 0.18);
+  }
+  .choice-idx {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: rgba(255, 209, 102, 0.18);
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+  }
+
+  /* Free Text Input */
+  .free-box {
+    padding: 12px;
+    border-radius: 14px;
+    background: rgba(9, 6, 22, 0.62);
+    border: 1px solid rgba(92, 225, 230, 0.28);
+  }
+  .free-label {
+    font-size: 12.5px;
+    color: var(--cyan);
+    font-weight: 700;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .free-row {
+    display: flex;
+    gap: 8px;
+  }
+  .free-input {
+    flex: 1;
+    min-width: 0;
+    min-height: 40px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.07);
+    color: #fff;
+    font-size: 14px;
+    outline: none;
+  }
+  .free-input:focus {
+    border-color: var(--cyan);
+    background: rgba(92, 225, 230, 0.08);
+  }
+  .free-send {
+    min-height: 40px;
+    padding: 9px 16px;
+    border-radius: 10px;
+    border: none;
+    background: var(--cyan);
+    color: #090616;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .free-send:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  .free-msg {
+    margin-top: 8px;
+    font-size: 13px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.06);
+  }
+  .free-msg.good { border-left: 3px solid var(--green); color: #bbf7d0; }
+  .free-msg.neutral { border-left: 3px solid var(--gold); color: #fef08a; }
+  .free-msg.bad { border-left: 3px solid var(--danger); color: #fecdd3; }
+
+  /* Scene End Feedback Cards (True Translation + Coaxing Lesson) */
+  .scene-end {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed rgba(255, 209, 102, 0.32);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .delta-banner {
+    padding: 11px 14px;
+    border-radius: 12px;
+    font-size: 14.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .delta-banner.good { background: rgba(74, 222, 128, 0.14); border: 1px solid rgba(74, 222, 128, 0.45); color: #dcfce7; }
+  .delta-banner.mid { background: rgba(255, 140, 66, 0.16); border: 1px solid rgba(255, 140, 66, 0.45); color: #ffedd5; }
+  .delta-banner.bad { background: rgba(255, 59, 92, 0.18); border: 1px solid rgba(255, 59, 92, 0.5); color: #ffe4e6; }
+  .delta-chip {
+    font-size: 14px;
+    font-weight: 900;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.35);
+    flex-shrink: 0;
+  }
+
+  .insight-card {
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 13.8px;
+    line-height: 1.55;
+  }
+  .insight-trans {
+    background: rgba(255, 95, 162, 0.11);
+    border: 1px solid rgba(255, 95, 162, 0.38);
+  }
+  .insight-lesson {
+    background: rgba(92, 225, 230, 0.1);
+    border: 1px solid rgba(92, 225, 230, 0.36);
+  }
+  .insight-title {
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    margin-bottom: 4px;
+    display: block;
+  }
+  .insight-trans .insight-title { color: var(--pink); }
+  .insight-lesson .insight-title { color: var(--cyan); }
+
+  /* Ending Summary Card */
+  .rank-hero {
+    text-align: center;
+    padding: 14px 10px 8px;
+  }
+  .rank-stamp {
+    display: inline-block;
+    font-size: clamp(44px, 10vw, 62px);
+    font-weight: 900;
+    line-height: 1;
+    padding: 8px 24px;
+    border-radius: 16px;
+    border: 2.5px solid var(--gold);
+    background: radial-gradient(circle, rgba(255, 209, 102, 0.22), rgba(255, 95, 162, 0.08));
+    color: var(--gold);
+    text-shadow: 0 0 18px rgba(255, 209, 102, 0.5);
+    margin-bottom: 10px;
+  }
+  .rank-stamp.hell-crown {
+    border-color: var(--danger);
+    color: #ff9eb5;
+    font-size: clamp(26px, 6.8vw, 44px);
+    background: radial-gradient(circle, rgba(255, 59, 92, 0.28), rgba(255, 140, 66, 0.1));
+  }
+  .rank-name {
+    font-size: 22px;
+    font-weight: 900;
+    color: #fff;
+    margin: 0 0 6px;
+  }
+  .rank-summary {
+    font-size: 14.5px;
+    color: var(--text-sub);
+    margin: 0 auto 14px;
+    max-width: 520px;
+  }
+  .stats-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .stat-cell {
+    padding: 10px 8px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+  }
+  .stat-cell strong {
+    display: block;
+    font-size: 19px;
+    color: var(--gold);
+  }
+  .stat-cell span {
+    font-size: 11.5px;
+    color: var(--text-sub);
+  }
+
+  .code-panel {
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: rgba(255, 209, 102, 0.08);
+    border: 1px solid rgba(255, 209, 102, 0.35);
+    margin-bottom: 14px;
+  }
+  .code-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 6px;
+  }
+  .code-value {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--gold);
+    letter-spacing: 0.06em;
+    word-break: break-all;
+  }
+  .copy-btn {
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: none;
+    background: var(--gold);
+    color: #160925;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .footer-note {
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-top: auto;
+    padding-top: 10px;
+  }
+
+  @media (max-width: 560px) {
+    #app { padding: 8px 10px 24px; }
+    .top-bar { gap: 6px; margin-bottom: 6px; }
+    .badge-event { font-size: 10.5px; padding: 3px 8px; letter-spacing: 0.04em; }
+    .pill-btn { padding: 4px 9px; font-size: 12px; }
+    .hud-card { padding: 9px 12px; margin-bottom: 8px; }
+    .hud-top { margin-bottom: 5px; }
+    .scene-step { font-size: 12px; }
+    .vinegar-readout { font-size: 14px; }
+    .meter-track { height: 10px; }
+    .hud-hint { margin-top: 4px; font-size: 10.5px; gap: 3px; }
+    .card { padding: 11px 12px; margin-bottom: 10px; }
+    .stage-wrap { margin-bottom: 8px; }
+    .stage-svg { max-height: 116px; }
+    .stage-caption { padding: 5px 8px 6px; font-size: 12.5px; }
+    .scene-title { font-size: 16.5px; margin-bottom: 4px; }
+    .story-text { font-size: 13px; line-height: 1.42; margin-bottom: 7px; }
+    .bubble-stack { gap: 5px; margin-bottom: 8px; }
+    .bubble { padding: 6px 10px; font-size: 12.5px; line-height: 1.38; border-radius: 11px; }
+    .bubble-who { font-size: 10.5px; margin-bottom: 1px; }
+    .prompt-q { font-size: 12.5px; margin: 2px 0 6px; }
+    .free-box { padding: 8px 10px; margin-bottom: 10px !important; }
+    .free-label { font-size: 11.5px; margin-bottom: 5px; }
+    .mode-grid { grid-template-columns: 1fr; }
+    .rank-pills { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .ach-grid { grid-template-columns: 1fr; }
+    .btn-row { grid-template-columns: 1fr; }
+  }
+
+  /* ---- Merged 2026-11-30 ---- */
+  /* Sticky HUD adopted from Muse v1: vinegar bar + hell timer stay visible while scrolling */
+  .hud-card { position: sticky; top: 0; z-index: 30; }
+  .rival-card { margin-top: 12px; }
+  .rival-row { display: flex; gap: 8px; margin-top: 10px; }
+  .rival-row .free-input { flex: 1; min-width: 0; }
+  .rival-msg { margin-top: 8px; }
+  .end-story { background: rgba(0,0,0,.35); border: 1px solid rgba(255,209,102,.35); border-radius: 14px; padding: 14px 16px; margin-bottom: 14px; font-size: 15px; line-height: 1.75; }
+  .versus-line { background: rgba(92,225,230,.1); border: 1px solid rgba(92,225,230,.4); border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; font-size: 14.5px; line-height: 1.6; }
+
+  /* ---- v5 Costume Ambient Mood Layer, Scenario Pack & Reduced Motion ---- */
+  .ambient-fx {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0;
+    transition: opacity 0.45s ease;
+  }
+  body[data-mood="calm"] .ambient-fx {
+    opacity: 0.7;
+    background-image:
+      radial-gradient(2px 2px at 14% 22%, rgba(255, 209, 102, 0.85), transparent),
+      radial-gradient(2px 2px at 84% 18%, rgba(92, 225, 230, 0.75), transparent),
+      radial-gradient(1.5px 1.5px at 26% 74%, rgba(255, 209, 102, 0.7), transparent),
+      radial-gradient(2px 2px at 76% 68%, rgba(255, 95, 162, 0.7), transparent),
+      radial-gradient(1.5px 1.5px at 52% 14%, rgba(255, 243, 196, 0.8), transparent);
+    animation: dustTwinkle 3.8s ease-in-out infinite alternate;
+  }
+  body[data-mood="danger"] .ambient-fx {
+    opacity: 1;
+    box-shadow: inset 0 0 68px rgba(255, 59, 92, 0.34);
+    animation: dangerPulse 1.6s ease-in-out infinite alternate;
+  }
+  @keyframes dustTwinkle {
+    from { opacity: 0.35; }
+    to { opacity: 0.85; }
+  }
+  @keyframes dangerPulse {
+    from { box-shadow: inset 0 0 42px rgba(255, 59, 92, 0.2); }
+    to { box-shadow: inset 0 0 82px rgba(255, 59, 92, 0.45); }
+  }
+  .sss-shower {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 40;
+    overflow: hidden;
+  }
+  .sss-drop {
+    position: absolute;
+    top: -28px;
+    font-size: 18px;
+    opacity: 0;
+    animation: sssFall 2.8s ease-in forwards;
+  }
+  @keyframes sssFall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    12% { opacity: 0.95; }
+    85% { opacity: 0.9; }
+    100% { transform: translateY(102vh) rotate(220deg); opacity: 0; }
+  }
+  .pack-box {
+    margin-top: 10px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: rgba(9, 6, 22, 0.68);
+    border: 1px dashed rgba(255, 209, 102, 0.38);
+    font-size: 13px;
+    color: var(--text-sub);
+  }
+  .pack-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+    align-items: center;
+  }
+  .pack-textarea {
+    width: 100%;
+    min-height: 76px;
+    margin-top: 8px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-main);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    resize: vertical;
+  }
+  .kbd-hint {
+    font-size: 11.5px;
+    color: var(--text-dim);
+    margin-top: 8px;
+    text-align: center;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bg-mist, .anim-float, .anim-bubble-1, .anim-bubble-2, .anim-bubble-3,
+    .anim-bubble-fast, .anim-shake, .ambient-fx, .sss-drop {
+      animation: none !important;
+      transition: none !important;
+    }
+    .sss-shower { display: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="bg-fx" aria-hidden="true">
+  <div class="bg-moon"></div>
+  <div class="bg-mist"></div>
+</div>
+<div id="ambientFx" class="ambient-fx" aria-hidden="true"></div>
+
+<!-- Shared SVG Icon Symbols -->
+<svg style="display:none" aria-hidden="true">
+  <symbol id="i-moon" viewBox="0 0 24 24"><path fill="currentColor" d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/></symbol>
+  <symbol id="i-bat" viewBox="0 0 32 16"><path fill="currentColor" d="M16 9c-2-3-5-4-8-2-2-3-5-3-8-1 2 2 3 5 2 8 3-2 6-2 9 0 2-2 4-2 5-1 1-1 3-1 5 1 3-2 6-2 9 0-1-3 0-6 2-8-3-2-6-2-8 1-3-2-6-1-8 2Z"/></symbol>
+  <symbol id="i-pumpkin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2c.6 0 1 .4 1 1v2.1c3.7.4 6.5 3.4 6.5 7.4 0 4.3-3.2 7.5-7.5 7.5S4.5 16.8 4.5 12.5c0-4 2.8-7 6.5-7.4V3c0-.6.4-1 1-1Z"/></symbol>
+  <symbol id="i-ghost" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7v11l2.5-2 2.2 2 2.3-2 2.3 2 2.2-2L19 20V9a7 7 0 0 0-7-7Zm-2.5 8a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4Zm5 0a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4Z"/></symbol>
+  <symbol id="i-candy" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="currentColor"/><path fill="currentColor" d="M3 8l4 4-4 4V8Zm18 0v8l-4-4 4-4Z"/></symbol>
+  <symbol id="i-jar" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="3" rx="1.2" fill="currentColor"/><path fill="currentColor" d="M6 7h12l1 12a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3L6 7Z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-7.5-4.7-9.5-9.2C1.2 8.7 3 5 6.8 5c2.2 0 3.7 1.2 5.2 3 1.5-1.8 3-3 5.2-3C21 5 22.8 8.7 21.5 11.8 19.5 16.3 12 21 12 21Z"/></symbol>
+  <symbol id="i-mask" viewBox="0 0 24 24"><path fill="currentColor" d="M2 8c3-2 7-2 10 0 3-2 7-2 10 0v3c0 4-3 7-6.5 7-1.6 0-2.8-.8-3.5-2-.7 1.2-1.9 2-3.5 2C5 18 2 15 2 11V8Z"/></symbol>
+</svg>
+
+<main id="app" aria-live="polite"></main>
+
+<script>
+(() => {
+  'use strict';
+  /* Optimized v5.1 (Gemini polish on v5 per ROUND4-VERIFY.md: mobile 390x844 compact layout so EN+ZH #freeInput sits fully above 844px fold, #freeSend min-height 40px, unified English title "Hell Coax King")
+     on top of v5 (Gemini Round 4, 2026-11-30 on top of v4):
+     1) Full EN/ZH bilingual toggle (auto-detect browser language, EN default on non-ZH browsers)
+        with dedicated English free-text lexicon (mine / softMine / negPrefix / doubleNegPrefix)
+        and upfront cultural hook ("In Chinese, 'drinking vinegar' (吃醋) means getting jealous").
+     2) Lightweight JSON Scenario Pack import/export with strict schema validation, bilingual error
+        messages, and 100% esc() sanitization to prevent injection.
+     3) Costume ambient mood layer (calm warm-gold dust, danger crimson pulse, SSS candy/heart shower),
+        keyboard shortcuts (1/2/3 to pick, Enter to continue), and prefers-reduced-motion accessibility.
+     All canonical Scene IDs, Achievement IDs, battle code formats, STORAGE_KEY (vinegar_manor_v1),
+     Hell Mode clutch save, softMine/double-negation guards, and DOM/window.__VINEGAR_MANOR__ hooks preserved. */
+
+  const STORAGE_KEY = 'vinegar_manor_v1';
+  const HELL_FREE_LIMIT = 2;
+
+  const ACHIEVEMENTS = [
+    { id: 'finish',  name: '鬼屋初通',   desc: '打通全部 6 个万圣夜场景，走到鬼屋尽头', enName: 'Manor Cleared',      enDesc: 'Complete all 6 Halloween haunted-house scenes' },
+    { id: 'sss',     name: '万圣之吻',   desc: '以 SSS 段位（醋意值 ≤ 20）通关',       enName: 'Halloween Kiss',     enDesc: 'Finish with rank SSS (Vinegar ≤ 20)' },
+    { id: 'nocool',  name: '零冷战通关', desc: '单局未触发冷战即完成全部 6 场探险',     enName: 'Zero Cold War',      enDesc: 'Clear all 6 scenes without a single Cold War' },
+    { id: 'free3',   name: '妙语连珠',   desc: '单局自由输入命中哄人词达到 3 次',       enName: 'Silver Tongue',      enDesc: 'Land 3 free-text coaxing hits in one run' },
+    { id: 'hell',    name: '地狱哄王',   desc: '在地狱模式（初值 80、每轮 10 秒）成功通关', enName: 'Hell Coax King', enDesc: 'Beat Hell Mode (start 80, 10s per round)' },
+    { id: 'allgood', name: '滴醋不漏',   desc: '全部 6 个场景均选中最佳哄人选项',       enName: 'Not a Drop Spilled', enDesc: 'Pick the best coaxing choice in all 6 scenes' },
+    { id: 'low10',   name: '醋坛见底',   desc: '通关结算时醋意值不超过 10',             enName: 'Jar Empty',          enDesc: 'Finish the run with Vinegar ≤ 10' }
+  ];
+
+  const LEXICON = {
+    coax: [
+      '只看你', '只有你', '独一无二', '偏心你', '第一名', '最好看', '最可爱',
+      '最甜', '宝贝', '抱抱', '贴贴', '牵你', '牵手', '都听你的', '听你的',
+      '一直陪你', '陪着你', '专属于你', '全给你', '留给你', '买给你',
+      '拍合照', '合照', '开场舞留给你', '开场舞归你', '第一支舞',
+      '对不起', '我错了', '别生气', '不气啦', '哄你', '亲亲',
+      '万圣节快乐', '月色真美', '我的错', '手机给你看', '心疼你', '在乎你', '最重要',
+      '永远爱你', '永远陪你', '只和你', '是我不好', '亲爱的', '你最好', '爱你',
+      '喜欢你', '原谅我', '好想你', '乖乖', '别气了', '么么哒', '辛苦了',
+      '谢谢你', '你最棒', '舍不得你', '别难过', '我在这儿', '眼里只有你'
+    ],
+    mine: [
+      '想太多', '小心眼', '至于吗', '闹什么', '无理取闹', '别作', '有病',
+      '烦不烦', '爱咋咋', '爱信不信', '你自己待着', '神经', '闭嘴', '分手',
+      '懒得理', '又怎么了', '普通朋友', '她比你', '别人更好', '干嘛生气',
+      '滚', '真服了', '没必要', '随便你', '随便吧', '烦死了', '别烦我',
+      '关你屁事', '吵死了', '莫名其妙', '作什么', '矫情', '活该', '关我什么事',
+      '有完没完', '别来烦我', '去死', '讨厌你', '不爱你', '不喜欢你'
+    ],
+    softMine: ['随便', '别闹了', '你别管'],
+    negPrefix: /(?:才不|不再|不是|哪有|并未|并没|不|别|没)$/,
+    doubleNegPrefix: /(?:才不是|并不是|怎么会|哪会|并非|不是)$/
+  };
+
+  // Dedicated English free-text lexicon (built natively for English phrasing + negation/double-negation guards)
+  const LEXICON_EN = {
+    coax: [
+      'only you', 'love you', 'adore you', 'miss you', 'my favorite', 'favorite person',
+      'eyes only for you', 'only have eyes for you', 'first dance', 'save it for you',
+      'saved for you', 'all for you', 'just for you', 'special for you', 'sorry',
+      'my bad', 'my fault', 'apologize', 'forgive me', 'hug', 'cuddle', 'hold your hand',
+      'take a photo', 'selfie', 'cutest', 'prettiest', 'sweetest', 'best pumpkin',
+      'you matter', 'care about you', 'proud of you', 'sweetheart', 'darling', 'baby',
+      'babe', 'happy halloween', 'coax you', 'make it up to you', 'choose you',
+      'always you', 'promise', 'listen to you', 'all yours', 'kiss'
+    ],
+    mine: [
+      'overreacting', 'too sensitive', 'so sensitive', 'dramatic', 'being crazy', 'crazy',
+      'shut up', 'break up', 'leave me alone', 'annoying', 'so annoying', 'get over it',
+      'not a big deal', 'no big deal', 'chill out', 'grow up', 'just a friend',
+      'she is cuter', 'better than you', 'stop nagging', 'who cares', "don't love you",
+      'do not love you', "don't like you", 'do not like you', 'hate you', 'ridiculous',
+      'immature', 'whatever you want', 'stop whining'
+    ],
+    softMine: ['whatever', 'calm down', 'relax', 'forget it', 'never mind', 'fine'],
+    negPrefix: /(?:don['’]t|do not|never|not|stop|won['’]t|can['’]t|hardly|barely)\s+(?:really\s+|even\s+|ever\s+)?$/i,
+    doubleNegPrefix: /(?:not that i|not like i|never said i|didn['’]t say i|never meant i)\s+$/i
+  };
+
+  const SCENES = [
+    {
+      id: 'ball',
+      title: '化装舞会',
+      caption: '“开场舞跳给谁看？我坛盖都歪了！”',
+      story: '万圣夜古堡大厅灯火幽蓝。<span class="kw-cyan">阿屿</span>披着黑红吸血鬼斗篷、刚贴好尖牙，对着落地镜练完一个邪魅微笑，转身顺口来了一句：',
+      ayuLine: '“今晚化装舞会开场舞，我刚答应和隔壁社团的小女巫搭档跳一曲，热热场子！”',
+      cuLine: '“哐当——”小醋头顶的陶土坛盖歪到耳边，坛子里瞬间咕嘟咕嘟冒起酸泡泡。',
+      choices: [
+        {
+          type: 'good',
+          text: '“热场子换别人去！吸血鬼的第一支舞只留给我的小醋坛，先来拍张双人海报宣示主权。”',
+          reply: '小醋把歪掉的坛盖悄悄扶正，腮红亮了一度：“哼……那我要站 C 位，尖牙不许对别人笑。”',
+          trans: '小醋并不是真要锁住你的社交，她是在确认：在灯最亮、人最多的开场时刻，你心里排第一的专属位置是不是留给她的。',
+          lesson: '先给足“唯一优先级”（开场舞归你），再加一个具体的小仪式（拍双人合照），比空口解释“只是普通朋友”管用十倍。'
+        },
+        {
+          type: 'mid',
+          text: '“就是走个流程跳两分钟，跳完我立刻回来找你，你先去甜品台吃点南瓜派。”',
+          reply: '小醋抱着胳膊扭过头，坛子里的气泡越冒越急：“行啊，那你慢慢走流程，我吃一整晚酸派。”',
+          trans: '她听到的不是“两分钟就回来”，而是“别人占走了高光开场，我只配在旁边等”。',
+          lesson: '用“只是走流程”淡化感受，等于把她的情绪归为“多心”。讲道理前不先站队，醋意反而会越解释越涨。'
+        },
+        {
+          type: 'bad',
+          text: '“万圣节大家图个开心，你至于连支舞都计较吗？别把气氛搞僵了。”',
+          reply: '小醋的坛盖直接顶飞半寸，眼泪啪嗒掉进坛里，酸气瞬间漫过舞池！',
+          trans: '当她鼓起勇气表达在意，最怕听到的就是“你太小气、你在扫兴”。',
+          lesson: '指责伴侣“计较”“破坏气氛”是顶级雷区——它会把原本很好哄的小吃醋，直接升级成不被尊重的委屈。'
+        }
+      ]
+    },
+    {
+      id: 'house',
+      title: '鬼屋探险',
+      caption: '“黑灯瞎火牵错手，你还捏了两秒？！”',
+      story: '尖叫走廊突然断电，干冰白雾涌满脚踝。黑暗中一个白衣“<span class="kw-pink">女鬼</span>”贴着墙角扑出来，<span class="kw-cyan">阿屿</span>慌乱间一把攥住了对方冰凉的手——等应急灯亮起，才发现那是敬业的 NPC 工作人员。',
+      ayuLine: '“哎呀刚才太黑了！我以为那是你的手，条件反射就拉住了……”',
+      cuLine: '小醋站在两步外举着迷你南瓜灯，坛口冒出一缕肉眼可见的酸烟：“哦，我的手有那么冰吗？”',
+      choices: [
+        {
+          type: 'good',
+          text: '立刻松开并大步回到小醋身边，把她两只手都揣进自己外套口袋：“失误严重！罚我接下来全程当你的专属手暖宝，再也不松开。”',
+          reply: '小醋嘴角偷偷弯起来，把手往暖烘烘的口袋里又缩了缩：“这还差不多……下次再认错，就罚你背我走完鬼屋。”',
+          trans: '她知道黑漆漆的鬼屋里是误会，但她需要你用立刻的行动证明：你在意的是“让她安心”，而不是急着给自己辩护。',
+          lesson: '面对无心乌龙，最高效的灭火公式是“干脆认领失误 + 立刻肢体补位 + 给出后续承诺”，用行动盖过尴尬。'
+        },
+        {
+          type: 'mid',
+          text: '“真不能怪我，谁知道 NPC 站得离我比你近，而且我两秒就松开了啊。”',
+          reply: '小醋瞪大眼睛：“还两秒？！一秒拉手、一秒确认手感是吧？”醋意直线攀升！',
+          trans: '你强调“不怪我、才两秒”，她只会反复回放那两秒，觉得你只在乎撇清责任。',
+          lesson: '在伴侣情绪上头时精确计较“几秒钟”“谁的错”，会触发辩论模式，让小插曲变成拉锯战。'
+        },
+        {
+          type: 'bad',
+          text: '“工作人员都戴着假发和白手套，你连鬼屋 NPC 的醋都吃，也太离谱了吧？”',
+          reply: '小醋气得原地转圈，坛身红光报警：“对！我就是离谱的小醋坛，你去找不离谱的 NPC 玩吧！”',
+          trans: '她要的从来不是和 NPC 较劲，而是被你笨拙又认真地偏爱一下。',
+          lesson: '嘲笑伴侣吃醋“离谱”会瞬间刺痛自尊，把“我想被哄”的撒娇直接推向冷战边缘。'
+        }
+      ]
+    },
+    {
+      id: 'pumpkin',
+      title: '南瓜灯点赞',
+      caption: '“别人的南瓜好可爱，我的南瓜在吃灰？”',
+      story: '鬼屋中庭正在举办<span class="kw-gold">万圣南瓜灯展</span>。小醋亲手雕了一整晚、还系了同款小粉蝴蝶结的南瓜灯正静静摆在桌角；可<span class="kw-cyan">阿屿</span>刷着朋友圈，顺手给隔壁小女巫的南瓜灯点了赞，还留了一句：',
+      ayuLine: '“哇，这个小女巫南瓜灯雕得好可爱，手真巧！”',
+      cuLine: '小醋把手机屏凑到他眼前，头顶蝴蝶结气得一抖一抖：“那桌上这只呢？空气雕的？”',
+      choices: [
+        {
+          type: 'good',
+          text: '马上抱起桌上的蝴蝶结南瓜灯拍九宫格，置顶发圈：“隆重介绍今晚全场冠军——我家小醋亲手雕的限量款，其他都是陪跑！”',
+          reply: '小醋眼睛瞬间亮成小星星，凑过来看文案：“哼，算你有眼光……记得把蝴蝶结拍清楚一点！”',
+          trans: '她熬夜雕南瓜灯是为了等你一句偏心的夸奖；你把赞美给了别人，她失落的是“我的心意没被看见”。',
+          lesson: '哄人的核心是“看见努力 + 公开偏爱”。把她被忽略的作品推到聚光灯下，醋意立刻变成甜度。'
+        },
+        {
+          type: 'mid',
+          text: '“朋友圈刷到就礼貌点个赞嘛，你雕的这个其实也挺有特色的，挺抽象的。”',
+          reply: '小醋的坛盖咔哒一声合紧：“抽象？！你才抽象，我雕的是微笑小醋！”',
+          trans: '“也挺有特色”听起来像敷衍的安慰奖，“抽象”更是精准踩在手工作品的痛点上。',
+          lesson: '夸伴侣千万别用“也还行”“挺抽象”这种模糊词，真诚的具体赞美（细节、配色、用心）才能真正落地。'
+        },
+        {
+          type: 'bad',
+          text: '“人家那个确实雕工更精致啊，我实话实说点个赞怎么了？”',
+          reply: '小醋眼眶瞬间蓄满小珍珠，醋坛液面直接冲上警戒线：“好，那你去夸雕工大师吧！”',
+          trans: '在亲密关系里，她不是在参加工艺大赛，她是在向你讨一份专属的偏心。',
+          lesson: '用“客观评价”拿伴侣和外人做横向贬低，是恋爱里最伤人的雷区之一——亲密关系需要偏爱，不需要评委打分。'
+        }
+      ]
+    },
+    {
+      id: 'candy',
+      title: '不给糖就捣蛋',
+      caption: '“一整袋糖全发完了，给我留颗压扁的？”',
+      story: '古堡门廊响起一阵清脆的“<span class="kw-orange">Trick or Treat</span>”。<span class="kw-cyan">阿屿</span>热情地把准备好的整袋限定南瓜糖全都分给了来讨糖的小女巫们，最后摸遍兜底，只掏出一颗被压得皱巴巴的水果硬糖递给小醋。',
+      ayuLine: '“嘿嘿，发太快啦！最后就剩这一颗，给你留着压压惊！”',
+      cuLine: '小醋捏着那颗扁扁的糖纸，眼角挂着一滴晶莹的小醋泪：“我是排在所有小女巫后面的保底吗？”',
+      choices: [
+        {
+          type: 'good',
+          text: '神秘一笑，从内侧贴身口袋掏出一整盒藏好的草莓松露糖：“外头那袋是给路人交差的，这盒压轴珍藏版我一直护着，一颗没动，全归你！”',
+          reply: '小醋破涕为笑，抱紧糖盒晃了晃：“原来你早留了后手呀……那这颗扁糖也归我，不许反悔！”',
+          trans: '她介意的不是少吃几颗糖，而是“你把最好的都大方给了别人，只把剩下的零头留给了我”。',
+          lesson: '制造“外人共享 vs 伴侣独享”的反差感，能瞬间拉满安全感——让对方知道自己永远拥有你的隐藏偏爱。'
+        },
+        {
+          type: 'mid',
+          text: '“糖嘛吃多了蛀牙，少吃一颗刚好帮你控糖，回头路过便利店再买一包。”',
+          reply: '小醋撇撇嘴：“给别人发的时候怎么不说蛀牙？到我这儿就变养生专家了？”',
+          trans: '把自己的疏忽包装成“为你好”，只会让对方觉得既没得到糖，还被教育了一顿。',
+          lesson: '“为你好”式的找补在情绪现场几乎必败，承认没留好并立刻补救，远比强行合理化真诚。'
+        },
+        {
+          type: 'bad',
+          text: '“小孩子来讨糖我总不能不给吧？你都这么大人了，还跟小女巫抢糖吃？”',
+          reply: '小醋把皱糖纸往桌上一拍，醋坛子咕噜翻涌：“我就是爱吃糖的小醋鬼，以后别想让我分你一口！”',
+          trans: '在爱人面前，谁都想偶尔当个被宠着的小朋友；一句“都这么大人了”直接浇灭了撒娇的温度。',
+          lesson: '别用“成熟”“懂事”去压伴侣的小委屈，被允许在爱人面前幼稚，本来就是安全感的一部分。'
+        }
+      ]
+    },
+    {
+      id: 'midnight',
+      title: '午夜消息',
+      caption: '“零点整的‘今晚月色真美’，谁发的？！”',
+      story: '古堡挂钟敲响<span class="kw-gold">午夜 12 点</span>。<span class="kw-cyan">阿屿</span>放在茶几上的手机突然亮屏，弹出一条备注只有一弯月亮的神秘消息——<span class="kw-pink">“今晚月色真美。”</span>小醋盯着那块发光的屏幕，坛子里的酸液开始剧烈翻腾。',
+      ayuLine: '“呃……那个，你看这个时间点，月亮确实挺圆的哈……”',
+      cuLine: '小醋双手叉腰，坛盖啪啪作响：“阿屿，给你十秒钟，解释一下这位‘月亮女士’。”',
+      choices: [
+        {
+          type: 'good',
+          text: '大大方方解锁把手机递到小醋手里：“别猜啦，是我表妹在练万圣节剧本杀台词！当面回她‘正陪我家醋坛看月亮，别来抢戏’，行不？”',
+          reply: '小醋接过手机瞄了一眼，长舒一口气，嘴角藏不住笑：“算你坦荡……哼，那我也顺手给你俩发个‘月色归我’的表情包。”',
+          trans: '午夜暧昧句最容易触发信任警报；她要的不是华丽辩解，而是零迟疑的坦诚和清晰边界。',
+          lesson: '涉及异性或模糊消息时，“主动透明 + 当场划清边界”是唯一正解，任何支支吾吾都会放大猜疑。'
+        },
+        {
+          type: 'mid',
+          text: '“就是一个群友乱发的段子啦，别看手机了，大半夜的看屏幕伤眼睛。”',
+          reply: '小醋一把按住桌沿：“不让看？越遮掩越有鬼！今晚这月亮你一个人赏吧！”',
+          trans: '转移话题加不给看，在她眼里几乎等同于“心里有鬼”。',
+          lesson: '在信任敏感点上回避细节、岔开话题，就算原本是清白的，也会把自己活生生演成嫌疑人。'
+        },
+        {
+          type: 'bad',
+          text: '“你能不能别总盯着我手机看？人与人之间连这点隐私和信任都没有了吗？”',
+          reply: '小醋眼泪哗啦涌出来，醋意爆表警报拉响：“好啊，原来我在你眼里就是查岗的坏人！”',
+          trans: '她明明是害怕失去才紧张，却被扣上“不信任、侵犯隐私”的大帽子，委屈瞬间翻倍。',
+          lesson: '用“隐私权”当挡箭牌反咬一口，会把原本两句话就能说清的误会，直接推向信任危机。'
+        }
+      ]
+    },
+    {
+      id: 'finale',
+      title: '终局 · 醋坛告白',
+      caption: '“揭开面具那一刻——你也是只小醋坛？！”',
+      story: '穿过最后一道南瓜拱门，万圣夜的星光倾泻而下。<span class="kw-cyan">阿屿</span>停住脚步，摘下吸血鬼斗篷和面具——藏在里面的，竟是一套<span class="kw-gold">和小醋一模一样的棕色醋坛子万圣装</span>！',
+      ayuLine: '“其实今晚我故意戴着斗篷藏到现在……因为我也偷偷吃过你的醋。万圣夜的最后一个问题：愿不愿意和这只蓝火柴醋坛，一直酸酸甜甜过下去？”',
+      cuLine: '小醋愣在原地，腮红一路烧到坛盖边，手里紧紧攥着那颗皱巴巴却舍不得丢的糖……',
+      choices: [
+        {
+          type: 'good',
+          text: '“笨蛋，早知道我这套同款醋坛装能把你逗笑，你前五关就少冒点泡了——过来，盖章收下今晚的万圣节之吻！”',
+          reply: '小醋破涕为笑，两只小醋坛在霓虹星光下轻轻碰了碰坛盖，整座鬼屋的酸味在一瞬间全酿成了焦糖甜香！',
+          trans: '所有的吃醋与斗嘴，翻译到底都只有一句话：我很在意你，我想确认你也同样在意我。',
+          lesson: '最好的收尾不是“以后不许吃醋”，而是接纳彼此的小笨拙，把每一次小小酸意，都变成双向奔赴的甜。'
+        },
+        {
+          type: 'mid',
+          text: '“哈哈你看我这套醋坛装够搞笑吧？其实前五场我也就是顺手活跃下气氛，没真想惹你生气。”',
+          reply: '小醋鼓了鼓脸颊：“好吧，看在你扮得这么认真的份上，勉强给你打个及格分……但不许再说是‘顺手’！”',
+          trans: '玩笑和装扮能缓和气氛，但在告白收尾时用“只是活跃气氛”轻描淡写，会让前面的情绪没得到真正接住。',
+          lesson: '在浪漫收尾时刻，比起给自己找台阶，更重要的是正面回应她的在意、把这份偏爱说出口。'
+        },
+        {
+          type: 'bad',
+          text: '“我都牺牲形象扮成醋坛哄你了，前面五场的小插曲就别再翻旧账了吧？”',
+          reply: '小醋眼眶一红，气鼓鼓地别过脸，万圣夜的糖霜差点又变回老陈醋！',
+          trans: '她要的是被认真珍惜，而不是听到一句“我都做到这份上了，你别计较了”的施压。',
+          lesson: '把浪漫举动当成“要求对方立刻翻篇”的筹码，反而会消解诚意——真诚的偏爱从来不附带条件。'
+        }
+      ]
+    }
+  ];
+
+  // Full native English edition of the 6 Halloween scenes (matching canonical IDs)
+  const SCENES_EN = [
+    {
+      id: 'ball',
+      title: 'Masquerade Ball',
+      caption: '“Who are you dancing the opener with? My jar lid is crooked!”',
+      story: 'Blue neon washes over the haunted castle ballroom. <span class="kw-cyan">A Yu</span> drapes on a crimson vampire cape, sticks on his fangs, flashes a dramatic mirror smile—and casually drops a bomb:',
+      ayuLine: '“Hey, I just promised the little witch from the next club I’d dance the opening number with her to warm up the floor!”',
+      cuLine: '“CLANG!” Xiao Cu’s ceramic jar lid tilts sideways over her ear as sour bubbles fizz violently inside.',
+      choices: [
+        {
+          type: 'good',
+          text: '“Someone else can warm up the floor! This vampire’s first dance belongs exclusively to my little vinegar jar—come take a couple’s poster shot with me right now.”',
+          reply: 'Xiao Cu quietly straightens her jar lid, cheeks glowing brighter: “Hmph… fine, I get center frame, and no flashing those fangs at anyone else.”',
+          trans: 'She isn’t trying to lock down your social life—she wants reassurance that in the brightest spotlight of the night, the #1 spot still belongs to her.',
+          lesson: 'Lead with unmistakable priority (“first dance is yours”) plus a concrete shared ritual (a photo together). That beats “we’re just friends” every single time.'
+        },
+        {
+          type: 'mid',
+          text: '“It’s just a two-minute formality! I’ll come right back after—go grab some pumpkin pie by the dessert table first.”',
+          reply: 'Xiao Cu crosses her arms and turns away as bubbles race to the rim: “Great, enjoy your formality. I’ll eat sour pie all night.”',
+          trans: 'She doesn’t hear “only two minutes.” She hears “someone else gets the highlight moment while I wait on the sidelines.”',
+          lesson: 'Minimizing the moment as “just a formality” makes her feelings feel dismissed. Validate her priority before explaining logistics.'
+        },
+        {
+          type: 'bad',
+          text: '“It’s Halloween, everyone’s just having fun—are you seriously making a scene over one dance? Don’t kill the vibe.”',
+          reply: 'Xiao Cu’s jar lid pops half an inch off her head as tears splash into the vinegar—sour mist floods the ballroom!',
+          trans: 'When someone admits they care, the worst thing they can hear is that their feelings are petty or ruining the mood.',
+          lesson: 'Accusing a partner of “killing the vibe” turns a small, easily soothed spark of jealousy into feeling disrespected.'
+        }
+      ]
+    },
+    {
+      id: 'house',
+      title: 'Haunted Corridor',
+      caption: '“Pitch dark, wrong hand—and you held on for two seconds?!”',
+      story: 'The lights cut out in the Scream Corridor and dry-ice fog swallows the floor. A white-robed <span class="kw-pink">“ghost”</span> lunges from the wall, and <span class="kw-cyan">A Yu</span> instinctively grabs her icy hand—until the emergency lamp reveals a dedicated haunted-house NPC staffer.',
+      ayuLine: '“Whoa, it was pitch black! I thought that was your hand—pure reflex, I swear…”',
+      cuLine: 'Two steps away, Xiao Cu raises her mini pumpkin lantern as visible sour steam curls from her lid: “Oh? Are my hands really that cold?”',
+      choices: [
+        {
+          type: 'good',
+          text: 'Drop the hand immediately, stride back to Xiao Cu, and tuck both of her hands into your coat pockets: “Huge blunder! Sentence me to be your personal hand-warmer for the rest of the haunted house—never letting go.”',
+          reply: 'The corners of Xiao Cu’s mouth curl up as she snuggles her hands deeper into your pockets: “Better… mix us up again and you’re carrying me out on your back.”',
+          trans: 'She knows it was a dark-room accident, but she needs immediate action proving your focus is comforting her—not defending yourself.',
+          lesson: 'For honest blunders, the fastest cooldown formula is: own the slip cleanly + immediate physical reassurance + a playful commitment.'
+        },
+        {
+          type: 'mid',
+          text: '“Not really my fault—how was I supposed to know the NPC was closer than you? Besides, I let go after two seconds.”',
+          reply: 'Xiao Cu’s eyes go wide: “TWO seconds?! One second to grab and one second to check the texture?!” Vinegar spikes!',
+          trans: 'Arguing “not my fault, only two seconds” makes her replay those two seconds on loop while feeling you only care about dodging blame.',
+          lesson: 'Debating timestamps and fault while emotions are high turns a funny slip into a courtroom cross-examination.'
+        },
+        {
+          type: 'bad',
+          text: '“They’re literally wearing a wig and white gloves—getting jealous over a haunted-house actor is ridiculous.”',
+          reply: 'Xiao Cu spins in place, jar glowing crimson: “Fine! I’m a ridiculous vinegar jar—go hold hands with the sensible NPC!”',
+          trans: 'She isn’t competing with an actor—she just wanted a clumsy, wholehearted moment of reassurance from you.',
+          lesson: 'Calling a partner’s jealousy “ridiculous” stings their pride and pushes a solvable pout straight toward a Cold War.'
+        }
+      ]
+    },
+    {
+      id: 'pumpkin',
+      title: 'Pumpkin Likes',
+      caption: '“Her pumpkin is ‘so cute,’ while mine collects dust?!”',
+      story: 'The courtyard hosts the <span class="kw-gold">Halloween Pumpkin Showcase</span>. Xiao Cu stayed up all night carving a smiling pumpkin tied with her matching pink bow—sitting right on the table—while <span class="kw-cyan">A Yu</span> scrolls his feed, hits Like on the neighbor witch’s pumpkin, and comments:',
+      ayuLine: '“Whoa, that little witch pumpkin is carved so cute—amazing craft!”',
+      cuLine: 'Xiao Cu slides the phone screen under his nose, her pink bow trembling: “And the one on this table? Carved by ghosts?”',
+      choices: [
+        {
+          type: 'good',
+          text: 'Scoop up her bow-tied pumpkin for a 9-photo shoot and pin a post: “Presenting tonight’s undisputed champion—my Xiao Cu’s limited-edition masterpiece. Everything else is just background decor!”',
+          reply: 'Xiao Cu’s eyes light up like stars as she peeks at your caption: “Hmph, good taste… make sure the pink bow is in focus!”',
+          trans: 'She stayed up carving that pumpkin hoping for your biased praise. Watching you compliment someone else’s made her feel unseen.',
+          lesson: 'Great coaxing = noticing the effort + showing proud, public favoritism. Put her overlooked work in the spotlight and sour turns sweet.'
+        },
+        {
+          type: 'mid',
+          text: '“I just tapped Like out of politeness scrolling past—yours is super unique too, kind of abstract art!”',
+          reply: 'Xiao Cu’s jar lid snaps shut: “Abstract?! You’re abstract! That’s a smiling Xiao Cu!”',
+          trans: '“Unique” sounds like a consolation prize, and “abstract” pokes straight at the insecurity of handmade effort.',
+          lesson: 'Avoid vague filler compliments like “not bad” or “abstract.” Specific praise (details, bow, effort) is what actually lands.'
+        },
+        {
+          type: 'bad',
+          text: '“Honestly hers does have cleaner carving lines—what’s wrong with giving an objective compliment?”',
+          reply: 'Tears well up instantly as the vinegar gauge shoots toward red: “Great! Go hang out with the master carver then!”',
+          trans: 'In a close relationship, she didn’t enter a juried craft contest—she asked for your warm, unapologetic bias.',
+          lesson: 'Using “objective judgment” to rank your partner below someone else is a classic landmine. Love wants partiality, not a panel score.'
+        }
+      ]
+    },
+    {
+      id: 'candy',
+      title: 'Trick or Treat',
+      caption: '“You gave away the whole bag and left me one squished candy?!”',
+      story: '“<span class="kw-orange">Trick or Treat!</span>” rings out across the manor porch. <span class="kw-cyan">A Yu</span> generously hands out the entire bag of limited pumpkin candies to visiting trick-or-treaters, then digs through his pockets and hands Xiao Cu one flattened, crumpled hard candy.',
+      ayuLine: '“Heh, went faster than I thought! This last one’s all yours to calm the nerves!”',
+      cuLine: 'Xiao Cu pinches the wrinkled wrapper, a tiny tear glinting at her eye: “So I’m the leftover tier after every little witch on the block?”',
+      choices: [
+        {
+          type: 'good',
+          text: 'Flash a secret grin and pull an untouched box of strawberry truffles from your inner coat pocket: “That outer bag was for the crowd—this VIP stash has been guarded all night, 100% yours!”',
+          reply: 'Xiao Cu bursts into a smile and hugs the box tight: “You had a secret stash all along… well, I’m keeping the squished candy too, no take-backs!”',
+          trans: 'It was never about the number of candies—it hurt to feel like everyone else got your generosity while she got the leftovers.',
+          lesson: 'Creating a clear contrast between “shared with the crowd” and “reserved exclusively for you” instantly restores emotional security.'
+        },
+        {
+          type: 'mid',
+          text: '“Too much sugar causes cavities anyway—think of it as helping you stay healthy! We’ll grab a bag at the store later.”',
+          reply: 'Xiao Cu pouts: “Funny how you forgot about cavities when handing out the whole bag—suddenly you’re a dentist for me?”',
+          trans: 'Packaging an oversight as “for your own good” makes her feel both shortchanged and lectured.',
+          lesson: 'Never rationalize a slip as “for your own good” in the heat of the moment. Owning it and making it up sincerely works far better.'
+        },
+        {
+          type: 'bad',
+          text: '“Kids knocked for candy, what was I supposed to do? You’re a grown-up—really fighting trick-or-treaters over sweets?”',
+          reply: 'Xiao Cu slaps the wrinkled candy onto the table as vinegar boils: “Yes, I’m a candy-loving vinegar ghost—don’t ask me for a single bite!”',
+          trans: 'With the person we love, everyone wants to be playfully spoiled sometimes. “You’re a grown-up” freezes that warmth.',
+          lesson: 'Don’t use “be mature” to shut down a partner’s small vulnerability. Feeling safe to be a little childish together is part of intimacy.'
+        }
+      ]
+    },
+    {
+      id: 'midnight',
+      title: 'Midnight Message',
+      caption: '“A midnight text saying ‘The moon is lovely tonight’—from WHO?!”',
+      story: 'The manor clock strikes <span class="kw-gold">00:00</span>. <span class="kw-cyan">A Yu</span>’s phone lights up on the table with a message from a contact marked only by a crescent moon: <span class="kw-pink">“The moon is lovely tonight.”</span> Xiao Cu stares at the glowing screen as her jar starts to churn.',
+      ayuLine: '“Uh… well, looking at the clock, the moon really is pretty round tonight, huh…”',
+      cuLine: 'Xiao Cu plants her hands on her hips as her lid rattles: “A Yu, you have ten seconds to introduce ‘Ms. Moon.’”',
+      choices: [
+        {
+          type: 'good',
+          text: 'Unlock the phone immediately and hand it over openly: “No mystery—that’s my cousin rehearsing lines for a Halloween murder-mystery script! Want to reply together: ‘Moon-watching with my vinegar jar, don’t steal the scene’?”',
+          reply: 'Xiao Cu glances at the chat and exhales with a hidden smile: “Okay, points for total honesty… I’m sending her a ‘Moon Reserved’ sticker too.”',
+          trans: 'Ambiguous midnight texts trigger trust alarms fast. She doesn’t need poetry—she needs zero hesitation, transparency, and a clear boundary.',
+          lesson: 'Around ambiguous messages, “immediate transparency + clear boundary on the spot” is the only winning move. Hedging magnifies doubt.'
+        },
+        {
+          type: 'mid',
+          text: '“Just a random joke from a group chat—put the phone away, staring at screens at midnight is bad for your eyes.”',
+          reply: 'Xiao Cu slams her palm on the table: “Hiding it? The more you dodge, the shadier it looks! Enjoy the moon by yourself!”',
+          trans: 'Changing the subject while pulling the phone away reads almost identically to “I have something to hide.”',
+          lesson: 'Evading details at a trust-sensitive moment can make even an innocent situation look suspicious.'
+        },
+        {
+          type: 'bad',
+          text: '“Can you stop staring at my phone? Don’t we even have basic privacy and trust between us anymore?”',
+          reply: 'Tears pour down Xiao Cu’s cheeks as the jar flashes red: “So now caring makes me a controlling villain?!”',
+          trans: 'She was anxious because she’s afraid of losing you—getting hit with “you have no trust” doubles the hurt.',
+          lesson: 'Weaponizing “privacy” to counter-attack turns a two-sentence misunderstanding into a full-blown trust crisis.'
+        }
+      ]
+    },
+    {
+      id: 'finale',
+      title: 'Finale · Vinegar Confession',
+      caption: '“Mask off—you’re wearing a matching vinegar jar too?!”',
+      story: 'Beneath the final pumpkin archway, Halloween starlight pours down. <span class="kw-cyan">A Yu</span> stops, sweeps off his vampire cape and mask—revealing a <span class="kw-gold">matching brown ceramic vinegar-jar Halloween costume</span> identical to Xiao Cu’s!',
+      ayuLine: '“Truth is, I hid this under the cape all night… because I secretly get jealous over you too. Final Halloween question: will you stay sweet-and-sour with this blue stick-figure vinegar jar?”',
+      cuLine: 'Xiao Cu freezes in place, blush rising all the way to her lid, still clutching that squished candy she never threw away…',
+      choices: [
+        {
+          type: 'good',
+          text: '“Silly, if I’d known this matching vinegar-jar costume would make you smile, you’d have bubbled way less in the first five rooms—come here and claim tonight’s Halloween kiss!”',
+          reply: 'Xiao Cu laughs through her tears as the two vinegar jars gently clink lids beneath the neon stars—turning every drop of sour into caramel sweetness!',
+          trans: 'Translated all the way down, every jealous pout only ever meant one thing: “I care deeply about you, and I want to know you feel the same.”',
+          lesson: 'The best ending isn’t “never get jealous again”—it’s embracing each other’s clumsiness and turning every little sour spark into shared sweetness.'
+        },
+        {
+          type: 'mid',
+          text: '“Haha, goofy costume, right? Honestly I was just keeping the vibe lively in those first five rooms—never meant to upset you.”',
+          reply: 'Xiao Cu puffs her cheeks: “Fine, points for commitment to the costume… I’ll give you a passing grade, just stop calling it ‘keeping the vibe’!”',
+          trans: 'Humor softens the room, but brushing off earlier moments as “just keeping the vibe” leaves the emotional arc half-resolved.',
+          lesson: 'At the romantic payoff, don’t just deflect with a joke—directly affirm her feelings and speak your devotion out loud.'
+        },
+        {
+          type: 'bad',
+          text: '“Come on, I literally dressed up as a vinegar jar for you—can we wipe the slate clean on the first five rooms now?”',
+          reply: 'Xiao Cu’s eyes redden as she turns away—the Halloween frosting nearly curdles back into aged vinegar!',
+          trans: 'She wants to feel genuinely cherished, not pressured with “I did this big gesture, so stop bringing things up.”',
+          lesson: 'Treating romance as a bargaining chip to erase feelings drains its sincerity. Real affection never comes with strings attached.'
+        }
+      ]
+    }
+  ];
+
+  // 5-tier finale branching intros (ZH & EN)
+  const FINALE_INTROS = {
+    SSS: '<span class="kw-gold">【SSS 满甜状态】走到鬼屋尽头，小醋的坛盖早已严严实实地盖好——</span>坛子里半点酸泡都不剩，她踮着脚尖、眼底映着整片星光，只等阿屿说出最后一句告白。',
+    S:   '<span class="kw-cyan">【S 糖霜状态】走到鬼屋尽头，小醋悄悄把歪过的坛盖扶正——</span>嘴上还挂着一丝傲娇的“哼”，眼角却藏不住弯弯的笑意，只差最后一颗糖就能彻底甜化。',
+    A:   '<span class="kw-orange">【A 化险状态】走到鬼屋尽头，小醋的坛盖还半掩着一条小缝——</span>前五场的波折刚被你勉强按住，她抱着胳膊打量你，最后这句答好了就能稳稳翻甜。',
+    B:   '<span class="kw-pink">【B 警戒状态】走到鬼屋尽头，小醋的坛盖斜斜歪向一边、咕嘟冒着细泡——</span>她把那颗皱巴巴的糖攥得紧紧的，气氛有些微妙，这最后一句话千万别再踩雷。',
+    C:   '<span class="kw-danger">【C 危急状态】走到鬼屋尽头，小醋的坛盖被酸气顶得啪啪作响、眼看就要炸锅——</span>她背过身只留给你一个气鼓鼓的粉裙背影，这是冷战前的最后一次翻盘机会！'
+  };
+  const FINALE_INTROS_EN = {
+    SSS: '<span class="kw-gold">[SSS · Pure Sugar] At the manor’s end, Xiao Cu’s lid sits snugly in place—</span>not a single sour bubble left, eyes brimming with starlight as she waits for A Yu’s final words.',
+    S:   '<span class="kw-cyan">[S · Frosted Sweet] At the manor’s end, Xiao Cu quietly nudges her lid straight—</span>still pretending to huff, yet unable to hide the smile tugging at her cheeks.',
+    A:   '<span class="kw-orange">[A · Narrow Save] At the manor’s end, Xiao Cu’s lid rests half-cracked—</span>you weathered the first five rooms, and one strong finale will tip the night into sweetness.',
+    B:   '<span class="kw-pink">[B · High Alert] At the manor’s end, Xiao Cu’s lid tilts sideways with tiny bubbles fizzing—</span>she clutches the wrinkled candy tightly. Tread carefully on this final line.',
+    C:   '<span class="kw-danger">[C · Brink of Cold War] At the manor’s end, Xiao Cu’s lid rattles loudly over boiling vinegar—</span>she turns her back on you. This is your last shot to save the night!'
+  };
+  function finaleIntro(v) {
+    const code = rankOf(v).code;
+    return state.lang === 'en' ? (FINALE_INTROS_EN[code] || FINALE_INTROS_EN.C) : (FINALE_INTROS[code] || FINALE_INTROS.C);
+  }
+
+  const RANK_WEIGHT = { SSS: 5, S: 4, A: 3, B: 2, C: 1 };
+  function rankScoreOf(rankCode, isHell) {
+    return (RANK_WEIGHT[rankCode] || 0) + (isHell ? 10 : 0);
+  }
+  function rankScoreOfLabel(label) {
+    if (!label) return 0;
+    const isHell = label.includes('地狱哄王') || label.includes('Hell Coax King');
+    const m = label.match(/(SSS|S|A|B|C)/);
+    if (isHell) return 10 + (m ? (RANK_WEIGHT[m[1]] || 1) : 1);
+    return m ? (RANK_WEIGHT[m[1]] || 0) : 0;
+  }
+
+  const ENDINGS = {
+    SSS: { title: '万圣节之吻', text: '阿屿揭开化装，两坛醋并排摆在月光下，坛盖轻轻碰了一下。鬼屋的灯一盏一盏亮起来，今晚的醋，全酿成了糖。' },
+    S:   { title: '和好如初', text: '阿屿把小纸条贴到小醋的坛盖上，上面写着：今晚的第一支舞只和你跳。小醋的腮红从坛盖红到了坛底。' },
+    A:   { title: '和好，附带一本小账', text: '两人并排走出鬼屋，小醋嘴上说着“原谅你了”，手里却悄悄记了一笔：下次化装舞会，开场舞归我。' },
+    B:   { title: '勉强和好', text: '小醋别过脸去，坛盖还斜着，但脚步放慢了半拍，等阿屿追上来。气还没全消，路还是一起走。' },
+    C:   { title: '惊险过关', text: '鬼屋尽头，两坛醋各揣着一肚子话，谁也不先开口。月亮照下来，坛子里的泡泡一个接一个破掉——气还没消，但总算没真冷战，明天还得接着哄。' }
+  };
+  const ENDINGS_EN = {
+    SSS: { title: 'Halloween Kiss', text: 'A Yu sheds his cape; side by side beneath the moonlight, two little vinegar jars clink lids. Every lantern in the manor glows—tonight’s vinegar turned to pure sugar.' },
+    S:   { title: 'Sweet Reconciliation', text: 'A Yu sticks a tiny note onto Xiao Cu’s lid: “Tonight’s first dance is yours alone.” Her blush glows from rim to base.' },
+    A:   { title: 'Forgiven (With a Tiny Tab)', text: 'Walking out side by side, Xiao Cu says “fine, forgiven”—while quietly jotting a note: next masquerade, the opening dance is hers.' },
+    B:   { title: 'Truce on Thin Ice', text: 'Xiao Cu looks away with her lid still tilted, yet slows her footsteps half a beat so A Yu can catch up. Still pouting, still walking together.' },
+    C:   { title: 'Narrow Escape', text: 'At the manor’s exit, both jars carry unspoken grumbles as bubbles pop one by one under the moon—not a full Cold War, barely, so tomorrow’s breakfast is on you.' }
+  };
+
+  function detectDefaultLang() {
+    const nav = ((navigator.language || navigator.userLanguage || 'en') + '').toLowerCase();
+    return nav.startsWith('zh') ? 'zh' : 'en';
+  }
+
+  function loadStore() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return { achievements: {}, bestRank: null, bestScore: 0, bestVinegar: null, runs: 0, lang: null };
+      const parsed = JSON.parse(raw);
+      const bestRank = parsed.bestRank || null;
+      const bestScore = typeof parsed.bestScore === 'number' ? parsed.bestScore : rankScoreOfLabel(bestRank);
+      return {
+        achievements: parsed.achievements && typeof parsed.achievements === 'object' ? parsed.achievements : {},
+        bestRank,
+        bestScore,
+        bestVinegar: typeof parsed.bestVinegar === 'number' ? parsed.bestVinegar : null,
+        runs: typeof parsed.runs === 'number' ? parsed.runs : 0,
+        lang: parsed.lang === 'zh' || parsed.lang === 'en' ? parsed.lang : null
+      };
+    } catch (_) {
+      return { achievements: {}, bestRank: null, bestScore: 0, bestVinegar: null, runs: 0, lang: null };
+    }
+  }
+
+  let store = loadStore();
+  function saveStore() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); } catch (_) {}
+  }
+
+  let state = {
+    lang: store.lang || detectDefaultLang(),
+    screen: 'home',
+    mode: 'normal',
+    soundOn: false,
+    howOpen: false,
+    packOpen: false,
+    packMsg: null,        // { cls, text }
+    customPack: null,     // { title, scenes } when user imports a custom JSON scenario pack
+    sceneIdx: 0,
+    vinegar: 50,
+    coldWarCount: 0,
+    rivalCode: null, rivalRank: null, rivalCold: 0, rivalHell: false,
+    freeHits: 0,
+    hellFreeLeft: HELL_FREE_LIMIT,
+    hellGraceUsed: false,
+    clutchNotice: '',
+    goodCount: 0,
+    freeUsedThisScene: false,
+    freeFeedback: null,
+    resolvedChoice: null, // { choiceIdx, choice, delta }
+    choiceOrder: [0, 1, 2],
+    shuffledChoices: [],
+    coldWarReason: 'vinegar',
+    newlyUnlocked: [],
+    timerLeft: 10.0,
+    timerHandle: null,
+    shakeStage: false
+  };
+
+  function isEN() { return state.lang === 'en'; }
+  function t(zh, en) { return isEN() ? en : zh; }
+  function activeScenes() {
+    if (state.customPack && Array.isArray(state.customPack.scenes)) return state.customPack.scenes;
+    return isEN() ? SCENES_EN : SCENES;
+  }
+
+  function syncShuffledChoices() {
+    const scene = activeScenes()[state.sceneIdx];
+    if (!scene) return;
+    state.shuffledChoices = state.choiceOrder.map(i => scene.choices[i]);
+    if (state.resolvedChoice && typeof state.resolvedChoice.choiceIdx === 'number') {
+      state.resolvedChoice.choice = state.shuffledChoices[state.resolvedChoice.choiceIdx];
+    }
+  }
+
+  function updateAmbientMood() {
+    if (!document.body) return;
+    let mood = 'tense';
+    if (state.screen === 'home') mood = state.mode === 'hell' ? 'danger' : 'calm';
+    else if (state.screen === 'coldwar' || state.vinegar >= 75) mood = 'danger';
+    else if (state.vinegar <= 30) mood = 'calm';
+    document.body.setAttribute('data-mood', mood);
+    document.documentElement.lang = isEN() ? 'en' : 'zh-CN';
+    document.title = isEN()
+      ? 'Vinegar Manor · 醋坛鬼屋 — Kiroween 2026'
+      : '醋坛鬼屋 · Vinegar Manor — Kiroween 2026';
+  }
+
+  function esc(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function shuffle(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function clampVinegar(val) {
+    return Math.max(0, Math.min(100, Math.round(val)));
+  }
+
+  function vClass(v) {
+    if (v <= 25) return 'v-low';
+    if (v <= 55) return 'v-mid';
+    if (v <= 80) return 'v-high';
+    return 'v-crit';
+  }
+
+  function rankOf(v) {
+    if (isEN()) {
+      if (v <= 20) return { code: 'SSS', label: 'SSS · Halloween Kiss',  desc: 'Every drop of sour turned to sugar! Xiao Cu seals her lid with a grin under the neon stars.' };
+      if (v <= 35) return { code: 'S',   label: 'S · Frosted Sweet',     desc: 'Smooth coaxing! A few bubbles rose along the way, but you caught every single one.' };
+      if (v <= 50) return { code: 'A',   label: 'A · Narrow Save',       desc: 'Made it through all six sour rooms! She pretends to huff, yet squeezes your hand tighter.' };
+      if (v <= 70) return { code: 'B',   label: 'B · Barely Passed',     desc: 'Her lid wobbled a few times, though you steadied the night. Bring hot cocoa tomorrow!' };
+      return            { code: 'C',   label: 'C · Brink of Cold War', desc: 'Stepping out while the jar still steams… no full Cold War, barely, so keep the compliments coming.' };
+    }
+    if (v <= 20) return { code: 'SSS', label: 'SSS · 万圣节之吻', desc: '今晚的醋全酿成了糖！小醋笑眯眯地把坛盖盖好，万圣夜的霓虹见证你们的满分甜度。' };
+    if (v <= 35) return { code: 'S',   label: 'S · 糖霜满罐',     desc: '哄人手感在线！虽然中途冒过几串小泡泡，但都被你稳稳接住，带着甜甜的南瓜香走出鬼屋。' };
+    if (v <= 50) return { code: 'A',   label: 'A · 化险为夷',     desc: '有惊无险穿过六重酸雾！小醋表面哼了一声，其实偷偷把你的手握得更紧了。' };
+    if (v <= 70) return { code: 'B',   label: 'B · 勉强过关',     desc: '坛盖晃了好几回，好在最后关头稳住局势。回家记得再补一杯热可可巩固战果！' };
+    return            { code: 'C',   label: 'C · 差点冷战',     desc: '踏出鬼屋时坛子还在微微冒烟……虽然没彻底冷战，但明天的早餐和彩虹屁已经提前预定。' };
+  }
+
+  function unlock(id) {
+    if (!store.achievements[id]) {
+      store.achievements[id] = true;
+      state.newlyUnlocked.push(id);
+      saveStore();
+    }
+  }
+
+  // Optional WebAudio synth blips (off by default)
+  let audioCtx = null;
+  function beep(kind) {
+    if (!state.soundOn) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const now = audioCtx.currentTime;
+      const playTone = (freq, dur, type, offset, gainVal) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type || 'sine';
+        osc.frequency.setValueAtTime(freq, now + offset);
+        gain.gain.setValueAtTime(0.0001, now + offset);
+        gain.gain.exponentialRampToValueAtTime(gainVal || 0.08, now + offset + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + offset + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + offset);
+        osc.stop(now + offset + dur + 0.02);
+      };
+      if (kind === 'good') { playTone(523.25, 0.12, 'triangle', 0, 0.09); playTone(659.25, 0.14, 'triangle', 0.09, 0.09); playTone(783.99, 0.22, 'triangle', 0.18, 0.09); }
+      else if (kind === 'mid') { playTone(349.23, 0.14, 'sine', 0, 0.07); playTone(311.13, 0.18, 'sine', 0.11, 0.07); }
+      else if (kind === 'bad') { playTone(220, 0.18, 'sawtooth', 0, 0.07); playTone(155.56, 0.28, 'sawtooth', 0.14, 0.07); }
+      else if (kind === 'tick') { playTone(880, 0.05, 'square', 0, 0.04); }
+      else if (kind === 'win') { [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => playTone(f, 0.22, 'triangle', idx * 0.1, 0.09)); }
+      else { playTone(440, 0.08, 'sine', 0, 0.05); }
+    } catch (_) {}
+  }
+
+  function stopTimer() {
+    if (state.timerHandle) {
+      clearInterval(state.timerHandle);
+      state.timerHandle = null;
+    }
+  }
+
+  // Bilingual local rule engine (auto-routes CJK -> ZH lexicon, Latin -> EN lexicon)
+  function scoreFree(rawText) {
+    const text = String(rawText || '').trim();
+    if (!text) return { delta: 0, kind: 'empty', word: '' };
+    const lower = text.toLowerCase();
+    const useZH = /[\u4e00-\u9fff]/.test(lower);
+
+    if (useZH) {
+      let doubleNegHit = '';
+      for (const badWord of LEXICON.mine) {
+        let idx = lower.indexOf(badWord);
+        while (idx !== -1) {
+          const before = lower.slice(Math.max(0, idx - 4), idx);
+          if (badWord.startsWith('不') && LEXICON.doubleNegPrefix.test(before)) {
+            doubleNegHit = badWord;
+            idx = lower.indexOf(badWord, idx + badWord.length);
+            continue;
+          }
+          return { delta: 15, kind: 'bad', word: badWord };
+        }
+      }
+      if (doubleNegHit) return { delta: 0, kind: 'negated', word: doubleNegHit };
+
+      let negatedHit = '';
+      for (const goodWord of LEXICON.coax) {
+        let idx = lower.indexOf(goodWord);
+        while (idx !== -1) {
+          const before = lower.slice(Math.max(0, idx - 3), idx);
+          if (!LEXICON.negPrefix.test(before)) {
+            return { delta: state.mode === 'hell' ? -5 : -10, kind: 'good', word: goodWord };
+          }
+          negatedHit = goodWord;
+          idx = lower.indexOf(goodWord, idx + goodWord.length);
+        }
+      }
+      for (const softWord of LEXICON.softMine) {
+        if (lower.startsWith(softWord) && lower.length <= softWord.length + 4) {
+          return { delta: 15, kind: 'bad', word: softWord };
+        }
+      }
+      if (negatedHit) return { delta: 0, kind: 'negated', word: negatedHit };
+      return { delta: 0, kind: 'neutral', word: '' };
+    }
+
+    // Native English rule path (word-boundary aware)
+    const norm = lower.replace(/[’‘]/g, "'");
+    const findWord = (haystack, needle, fromIdx) => {
+      const re = new RegExp(`(?:^|[^a-z])${needle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?:$|[^a-z])`, 'g');
+      re.lastIndex = fromIdx;
+      const m = re.exec(haystack);
+      if (!m) return -1;
+      return m.index + (m[0].length - needle.length - (/[^a-z]$/.test(m[0]) ? 1 : 0));
+    };
+
+    let doubleNegHit = '';
+    for (const badWord of LEXICON_EN.mine) {
+      let idx = findWord(norm, badWord, 0);
+      while (idx !== -1) {
+        const before = norm.slice(Math.max(0, idx - 20), idx);
+        if ((badWord.startsWith("don't") || badWord.startsWith('do not') || badWord.startsWith('not ')) && LEXICON_EN.doubleNegPrefix.test(before)) {
+          doubleNegHit = badWord;
+          idx = findWord(norm, badWord, idx + badWord.length);
+          continue;
+        }
+        return { delta: 15, kind: 'bad', word: badWord };
+      }
+    }
+    if (doubleNegHit) return { delta: 0, kind: 'negated', word: doubleNegHit };
+
+    let negatedHit = '';
+    for (const goodWord of LEXICON_EN.coax) {
+      let idx = findWord(norm, goodWord, 0);
+      while (idx !== -1) {
+        const before = norm.slice(Math.max(0, idx - 18), idx);
+        if (!LEXICON_EN.negPrefix.test(before)) {
+          return { delta: state.mode === 'hell' ? -5 : -10, kind: 'good', word: goodWord };
+        }
+        negatedHit = goodWord;
+        idx = findWord(norm, goodWord, idx + goodWord.length);
+      }
+    }
+
+    const stripped = norm.replace(/[!.,?]+$/g, '').trim();
+    for (const softWord of LEXICON_EN.softMine) {
+      if (stripped === softWord || (stripped.startsWith(softWord + ' ') && stripped.length <= softWord.length + 10)) {
+        return { delta: 15, kind: 'bad', word: softWord };
+      }
+    }
+    if (negatedHit) return { delta: 0, kind: 'negated', word: negatedHit };
+    return { delta: 0, kind: 'neutral', word: '' };
+  }
+
+  // --- Lightweight Scenario Pack (JSON Export / Import w/ Strict Validation) ---
+  function exportScenarioPack() {
+    const payload = {
+      format: 'vinegar-manor-pack-v1',
+      title: state.customPack ? state.customPack.title : t('醋坛鬼屋 · 默认剧本', 'Vinegar Manor · Default Pack'),
+      lang: state.lang,
+      scenes: activeScenes().map(s => ({
+        id: s.id,
+        title: s.title,
+        caption: s.caption,
+        story: s.story.replace(/<[^>]+>/g, ''),
+        ayuLine: s.ayuLine,
+        cuLine: s.cuLine,
+        choices: s.choices.map(c => ({
+          type: c.type,
+          text: c.text,
+          reply: c.reply,
+          trans: c.trans,
+          lesson: c.lesson
+        }))
+      }))
+    };
+    return JSON.stringify(payload, null, 2);
+  }
+
+  function validateScenarioPack(obj) {
+    if (!obj || typeof obj !== 'object' || Array.isArray(obj)) {
+      return t('JSON 根节点必须是对象（包含 scenes 数组）。', 'Root JSON must be an object containing a "scenes" array.');
+    }
+    if (!Array.isArray(obj.scenes) || obj.scenes.length !== 6) {
+      return t('scenes 必须包含恰好 6 个场景。', '"scenes" must contain exactly 6 scenes.');
+    }
+    const reqScene = ['id', 'title', 'caption', 'story', 'ayuLine', 'cuLine'];
+    const reqChoice = ['text', 'reply', 'trans', 'lesson'];
+    for (let i = 0; i < 6; i++) {
+      const sc = obj.scenes[i];
+      if (!sc || typeof sc !== 'object') return t(`第 ${i + 1} 个场景格式无效。`, `Scene #${i + 1} is invalid.`);
+      for (const k of reqScene) {
+        if (typeof sc[k] !== 'string' || !sc[k].trim()) {
+          return t(`第 ${i + 1} 个场景缺少非空字符串字段 "${k}"。`, `Scene #${i + 1} is missing non-empty string field "${k}".`);
+        }
+      }
+      if (!Array.isArray(sc.choices) || sc.choices.length !== 3) {
+        return t(`第 ${i + 1} 个场景必须有恰好 3 个选项。`, `Scene #${i + 1} must have exactly 3 choices.`);
+      }
+      const types = new Set(sc.choices.map(c => c && c.type));
+      if (!types.has('good') || !types.has('mid') || !types.has('bad')) {
+        return t(`第 ${i + 1} 个场景的选项必须各含 1 个 good / mid / bad。`, `Scene #${i + 1} choices must include one each of good / mid / bad.`);
+      }
+      for (const ch of sc.choices) {
+        for (const ck of reqChoice) {
+          if (typeof ch[ck] !== 'string' || !ch[ck].trim()) {
+            return t(`第 ${i + 1} 个场景的选项缺少字段 "${ck}"。`, `A choice in scene #${i + 1} is missing field "${ck}".`);
+          }
+        }
+      }
+    }
+    return null;
+  }
+
+  function importScenarioPack(rawStr) {
+    let parsed;
+    try {
+      parsed = JSON.parse(String(rawStr || ''));
+    } catch (_) {
+      return { ok: false, error: t('JSON 解析失败，请检查括号与引号格式。', 'Invalid JSON syntax—please check braces and quotes.') };
+    }
+    const err = validateScenarioPack(parsed);
+    if (err) return { ok: false, error: err };
+    const cleanTitle = (typeof parsed.title === 'string' && parsed.title.trim()) ? parsed.title.trim().slice(0, 60) : t('自定义剧本包', 'Custom Scenario Pack');
+    const cleanScenes = parsed.scenes.map(sc => ({
+      id: sc.id.trim().slice(0, 32),
+      title: sc.title.trim().slice(0, 60),
+      caption: sc.caption.trim().slice(0, 100),
+      story: sc.story.trim().slice(0, 400),
+      ayuLine: sc.ayuLine.trim().slice(0, 260),
+      cuLine: sc.cuLine.trim().slice(0, 260),
+      choices: sc.choices.map(ch => ({
+        type: ch.type,
+        text: ch.text.trim().slice(0, 260),
+        reply: ch.reply.trim().slice(0, 260),
+        trans: ch.trans.trim().slice(0, 280),
+        lesson: ch.lesson.trim().slice(0, 280)
+      }))
+    }));
+    state.customPack = { title: cleanTitle, scenes: cleanScenes };
+    return { ok: true, title: cleanTitle };
+  }
+
+  function newRun(mode) {
+    stopTimer();
+    const chosenMode = mode || state.mode;
+    state.mode = chosenMode;
+    state.screen = 'scene';
+    state.sceneIdx = 0;
+    state.vinegar = chosenMode === 'hell' ? 80 : 50;
+    state.freeHits = 0;
+    state.hellFreeLeft = HELL_FREE_LIMIT;
+    state.hellGraceUsed = false;
+    state.clutchNotice = '';
+    state.goodCount = 0;
+    state.freeUsedThisScene = false;
+    state.freeFeedback = null;
+    state.resolvedChoice = null;
+    state.newlyUnlocked = [];
+    state.coldWarReason = 'vinegar';
+    state.choiceOrder = shuffle([0, 1, 2]);
+    syncShuffledChoices();
+    state.shakeStage = false;
+    beep('click');
+    renderScene();
+  }
+
+  // --- Expressive Inline SVG Character Stage (v5 bilingual labels + all v4 pure-SVG art) ---
+  function renderStageSVG(sceneId, vinegar, isFinaleHappy) {
+    const v = clampVinegar(vinegar);
+    const liquidTop = 124 - Math.round((v / 100) * 34);
+    const lidTilt = v >= 100 ? -38 : v >= 75 ? -20 : v >= 45 ? -10 : -2;
+    const lidLift = v >= 100 ? -18 : v >= 75 ? -7 : 0;
+    const showLightTears = v >= 45 && v < 70;
+    const showHeavyTears = v >= 70;
+    const showSteam = v >= 70;
+    const showSparkles = v <= 25 || isFinaleHappy;
+    const bubbleCls1 = v >= 70 ? 'anim-bubble-fast' : 'anim-bubble-1';
+    const bubbleCls2 = v >= 70 ? 'anim-bubble-fast' : 'anim-bubble-2';
+
+    const cuMouth = (v <= 25 || isFinaleHappy)
+      ? 'M 192 117 Q 200 125 208 117'
+      : v <= 44
+        ? 'M 194 120 Q 200 118 206 120'
+        : v <= 69
+          ? 'M 192 121 Q 196 118 200 121 Q 204 118 208 121'
+          : 'M 190 124 Q 200 112 210 124';
+
+    const skyPalettes = {
+      home:     ['#1b0f3f', '#0d0720', '#26144f'],
+      ball:     ['#310e3b', '#14061d', '#47154a'],
+      house:    ['#092028', '#040d12', '#0f2f38'],
+      pumpkin:  ['#301627', '#140814', '#441f2a'],
+      candy:    ['#2b113d', '#140721', '#3e184f'],
+      midnight: ['#071630', '#030916', '#0e254d'],
+      finale:   ['#241042', '#0e0620', '#391659'],
+      ending:   ['#241042', '#0e0620', '#391659']
+    };
+    const [skyTop, skyBot, floorCol] = skyPalettes[sceneId] || skyPalettes.home;
+
+    let sceneProp = '';
+    if (sceneId === 'home' || !skyPalettes[sceneId]) {
+      sceneProp = `
+        <g opacity="0.92">
+          <circle cx="512" cy="48" r="26" fill="#ffd166" opacity="0.92"/>
+          <circle cx="523" cy="41" r="22" fill="${skyTop}"/>
+          <path d="M36 184 L36 86 L68 52 L100 86 L100 184 Z" fill="#120926" stroke="#ff8c42" stroke-opacity="0.4"/>
+          <rect x="54" y="96" width="12" height="18" rx="2" fill="#ffd166"/>
+          <rect x="74" y="96" width="12" height="18" rx="2" fill="#ff8c42"/>
+          <path d="M466 184 L466 94 L504 58 L542 94 L542 184 Z" fill="#120926" stroke="#ff5fa2" stroke-opacity="0.4"/>
+          <rect x="496" y="108" width="16" height="20" rx="2" fill="#5ce1e6"/>
+          <circle cx="290" cy="30" r="2" fill="#ffd166" opacity="0.8"/>
+          <circle cx="155" cy="40" r="2.2" fill="#5ce1e6" opacity="0.7"/>
+        </g>`;
+    } else if (sceneId === 'ball') {
+      sceneProp = `
+        <g>
+          <path d="M52 178 L52 72 Q82 34 112 72 L112 178 Z" fill="#1d092b" stroke="#ffd166" stroke-opacity="0.28" stroke-width="1.5"/>
+          <path d="M468 178 L468 72 Q498 34 528 72 L528 178 Z" fill="#1d092b" stroke="#ffd166" stroke-opacity="0.28" stroke-width="1.5"/>
+          <path d="M0 24 Q145 52 290 22 Q435 52 580 24" fill="none" stroke="#ff5fa2" stroke-opacity="0.55" stroke-width="2"/>
+          <g>
+            <line x1="290" y1="0" x2="290" y2="26" stroke="#ffd166" stroke-width="2.5"/>
+            <path d="M242 42 Q290 58 338 42" fill="none" stroke="#ffd166" stroke-width="2.5"/>
+            <path d="M254 34 Q290 46 326 34" fill="none" stroke="#ff8c42" stroke-width="1.8"/>
+            <circle cx="250" cy="36" r="4" fill="#ffd166"/><circle cx="270" cy="44" r="4.5" fill="#ffd166"/>
+            <circle cx="290" cy="47" r="5" fill="#fff3c4"/><circle cx="310" cy="44" r="4.5" fill="#ffd166"/>
+            <circle cx="330" cy="36" r="4" fill="#ffd166"/>
+            <ellipse cx="290" cy="44" rx="58" ry="18" fill="#ffd166" opacity="0.12"/>
+          </g>
+          <path d="M332 114 L370 100 L402 158 L344 156 Z" fill="#8b1e3f" opacity="0.88"/>
+          <rect x="448" y="108" width="84" height="52" rx="8" fill="#2a1142" stroke="#ff5fa2" stroke-width="1.8"/>
+          <text x="490" y="130" fill="#ffd166" font-size="11" font-weight="bold" text-anchor="middle">${t('🎭 舞会邀请', '🎭 Ball Invite')}</text>
+          <text x="490" y="148" fill="#ff9eb5" font-size="10" text-anchor="middle">${t('“开场舞见~”', '“1st Dance~”')}</text>
+        </g>`;
+    } else if (sceneId === 'house') {
+      sceneProp = `
+        <g>
+          <polygon points="0,0 130,44 130,176 0,210" fill="#06141a" stroke="#5ce1e6" stroke-opacity="0.18"/>
+          <polygon points="580,0 450,44 450,176 580,210" fill="#06141a" stroke="#5ce1e6" stroke-opacity="0.18"/>
+          <rect x="238" y="38" width="104" height="138" rx="6" fill="#0a1c24" stroke="#6ee7f2" stroke-opacity="0.62" stroke-width="2.4"/>
+          <rect x="244" y="44" width="84" height="130" rx="3" fill="#102935" stroke="#3c6678" stroke-width="1.4"/>
+          <rect x="254" y="56" width="64" height="44" rx="2" fill="#0b1f29" stroke="#2c5364" stroke-width="1.2"/>
+          <rect x="254" y="110" width="64" height="50" rx="2" fill="#0b1f29" stroke="#2c5364" stroke-width="1.2"/>
+          <circle cx="316" cy="112" r="4" fill="#ffd166" stroke="#ff8c42" stroke-width="1"/>
+          <polygon points="328,44 338,44 338,174 328,174" fill="#ffd166" opacity="0.48"/>
+          <polygon points="338,44 358,64 358,178 338,174" fill="#ffd166" opacity="0.12"/>
+          <rect x="242" y="172" width="96" height="4" rx="2" fill="#ffd166" opacity="0.68"/>
+          <path d="M0 0 L68 0 M0 0 L54 44 M0 0 L24 62 M20 0 Q18 16 0 22 M44 0 Q38 28 0 42" stroke="#94a3b8" stroke-opacity="0.32" stroke-width="1.2" fill="none"/>
+          <polygon points="354,128 492,76 492,172" fill="#ffd166" opacity="0.11"/>
+          <g class="anim-float">
+            <path d="M468 72 C446 72 436 90 436 112 L436 154 L448 144 L460 154 L472 144 L484 154 L496 144 L496 112 C496 90 486 72 468 72 Z" fill="#e9e4ff" opacity="0.88"/>
+            <circle cx="456" cy="106" r="4" fill="#092028"/>
+            <circle cx="476" cy="106" r="4" fill="#092028"/>
+            <ellipse cx="466" cy="119" rx="5" ry="3" fill="#ff5fa2"/>
+            <text x="466" y="170" fill="#5ce1e6" font-size="10" text-anchor="middle">${t('NPC 工作人员', 'NPC Staff')}</text>
+          </g>
+        </g>`;
+    } else if (sceneId === 'pumpkin') {
+      sceneProp = `
+        <g>
+          <path d="M0 156 Q145 138 290 154 Q435 138 580 156 L580 210 L0 210 Z" fill="#210d20"/>
+          <g stroke="#5c3849" stroke-width="4" opacity="0.55">
+            <line x1="20" y1="120" x2="20" y2="162"/><line x1="60" y1="120" x2="60" y2="162"/>
+            <line x1="520" y1="120" x2="520" y2="162"/><line x1="560" y1="120" x2="560" y2="162"/>
+            <line x1="0" y1="136" x2="580" y2="136" stroke-width="2.5"/>
+          </g>
+          <rect x="44" y="158" width="106" height="12" rx="5" fill="#46224a"/>
+          <ellipse cx="97" cy="130" rx="36" ry="28" fill="#ff8c42" stroke="#ffd166" stroke-width="2"/>
+          <ellipse cx="97" cy="130" rx="18" ry="27" fill="none" stroke="#e06d22" stroke-width="1.5"/>
+          <path d="M97 102 L101 90" stroke="#4ade80" stroke-width="4" stroke-linecap="round"/>
+          <polygon points="82,126 91,126 86.5,118" fill="#1a081e"/>
+          <polygon points="103,126 112,126 107.5,118" fill="#1a081e"/>
+          <path d="M84 140 Q97 148 110 140" stroke="#1a081e" stroke-width="2.6" fill="none"/>
+          <path d="M80 105 C73 98 69 108 78 110 Z M114 105 C121 98 125 108 116 110 Z" fill="#ff5fa2"/>
+          <rect x="442" y="76" width="88" height="92" rx="12" fill="#1b123a" stroke="#5ce1e6" stroke-width="2"/>
+          <circle cx="486" cy="108" r="14" fill="#ff8c42" opacity="0.85"/>
+          <text x="486" y="138" fill="#ff5fa2" font-size="16" font-weight="bold" text-anchor="middle">♥ +1</text>
+          <text x="486" y="156" fill="#ffd166" font-size="11" font-weight="bold" text-anchor="middle">${t('“好可爱！”', '“So cute!”')}</text>
+        </g>`;
+    } else if (sceneId === 'candy') {
+      sceneProp = `
+        <g>
+          <rect x="24" y="20" width="24" height="166" rx="2" fill="#32174a" stroke="#ff9f43" stroke-opacity="0.78" stroke-width="2"/>
+          <rect x="532" y="20" width="24" height="166" rx="2" fill="#32174a" stroke="#ff9f43" stroke-opacity="0.78" stroke-width="2"/>
+          <rect x="16" y="10" width="548" height="15" rx="4" fill="#3a1b54" stroke="#ffd166" stroke-opacity="0.72" stroke-width="1.8"/>
+          <path d="M40 25 Q165 48 290 42 Q415 48 540 25" fill="none" stroke="#ffd166" stroke-opacity="0.65" stroke-width="1.8"/>
+          <circle cx="130" cy="38" r="19" fill="#ffd166" opacity="0.22"/>
+          <circle cx="130" cy="38" r="9" fill="#ffd166" opacity="0.95" stroke="#ff8c42" stroke-width="1.4"/>
+          <circle cx="290" cy="42" r="22" fill="#ffd166" opacity="0.25"/>
+          <circle cx="290" cy="42" r="10" fill="#ff9f43" opacity="0.95" stroke="#ffd166" stroke-width="1.6"/>
+          <circle cx="450" cy="38" r="19" fill="#ffd166" opacity="0.22"/>
+          <circle cx="450" cy="38" r="9" fill="#ff5fa2" opacity="0.95" stroke="#ffd166" stroke-width="1.4"/>
+          <ellipse cx="290" cy="180" rx="158" ry="15" fill="#ffd166" opacity="0.16"/>
+          <g transform="translate(88, 136)">
+            <circle cx="0" cy="0" r="14" fill="#ff5fa2" stroke="#ffd166" stroke-width="2"/>
+            <polygon points="-24,-9 -13,0 -24,9" fill="#ffd166"/>
+            <polygon points="24,-9 13,0 24,9" fill="#ffd166"/>
+            <text x="0" y="30" fill="#ffd1e8" font-size="11" font-weight="bold" text-anchor="middle">${t('皱巴巴的糖', 'Squished Candy')}</text>
+          </g>
+          <g transform="translate(476, 132)">
+            <path d="M-24 -18 Q0 -42 24 -18" fill="none" stroke="#ffd166" stroke-width="2.5"/>
+            <ellipse cx="0" cy="4" rx="34" ry="26" fill="#ff8c42" stroke="#ffd166" stroke-width="2"/>
+            <ellipse cx="0" cy="-12" rx="26" ry="7" fill="#180924"/>
+            <text x="0" y="14" fill="#180924" font-size="11" font-weight="bold" text-anchor="middle">${t('空糖桶', 'Empty Bag')}</text>
+          </g>
+        </g>`;
+    } else if (sceneId === 'midnight') {
+      sceneProp = `
+        <g>
+          <circle cx="290" cy="54" r="46" fill="#ffd166" opacity="0.16"/>
+          <circle cx="290" cy="54" r="34" fill="#fff3c4" opacity="0.9"/>
+          <circle cx="278" cy="46" r="6" fill="#e6c87a" opacity="0.45"/>
+          <circle cx="304" cy="60" r="8" fill="#e6c87a" opacity="0.35"/>
+          <circle cx="145" cy="34" r="2.2" fill="#5ce1e6"/><circle cx="432" cy="30" r="2.5" fill="#ffd166"/>
+          <circle cx="520" cy="52" r="2" fill="#ff5fa2"/><circle cx="56" cy="54" r="2" fill="#ffd166"/>
+          <rect x="64" y="88" width="56" height="96" fill="#091a36" stroke="#ffd166" stroke-opacity="0.35"/>
+          <circle cx="92" cy="116" r="22" fill="#0d2247" stroke="#ffd166" stroke-width="2"/>
+          <line x1="92" y1="116" x2="92" y2="99" stroke="#ff5fa2" stroke-width="2.6" stroke-linecap="round"/>
+          <line x1="92" y1="116" x2="92" y2="103" stroke="#ffd166" stroke-width="2" stroke-linecap="round"/>
+          <text x="92" y="154" fill="#ffd166" font-size="12" font-weight="bold" text-anchor="middle">00:00</text>
+          <rect x="424" y="84" width="124" height="68" rx="12" fill="#0d1f42" stroke="#5ce1e6" stroke-width="2.2"/>
+          <text x="486" y="109" fill="#5ce1e6" font-size="11" font-weight="bold" text-anchor="middle">${t('🌙 神秘联系人', '🌙 Mystery Text')}</text>
+          <text x="486" y="133" fill="#ffd166" font-size="12" font-weight="bold" text-anchor="middle">${t('“今晚月色真美”', '“Lovely moon~”')}</text>
+        </g>`;
+    } else if (sceneId === 'finale' || sceneId === 'ending') {
+      sceneProp = `
+        <g>
+          <path d="M84 186 Q84 22 290 22 Q496 22 496 186" fill="none" stroke="#ffd166" stroke-opacity="0.45" stroke-width="6"/>
+          <path d="M98 186 Q98 36 290 36 Q482 36 482 186" fill="none" stroke="#ff5fa2" stroke-opacity="0.38" stroke-width="2.5" stroke-dasharray="8 6"/>
+          <circle cx="114" cy="86" r="8" fill="#ff8c42"/><circle cx="466" cy="86" r="8" fill="#ff8c42"/>
+          <circle cx="182" cy="36" r="6" fill="#ffd166"/><circle cx="398" cy="36" r="6" fill="#ffd166"/>
+          <circle cx="62" cy="46" r="2.8" fill="#ffd166"/><circle cx="518" cy="44" r="3" fill="#5ce1e6"/>
+          <circle cx="536" cy="84" r="2.5" fill="#ff5fa2"/><circle cx="48" cy="96" r="2.2" fill="#5ce1e6"/>
+          <path d="M268 72 C268 58 286 56 290 67 C294 56 312 58 312 72 C312 88 290 99 290 99 C290 99 268 88 268 72 Z" fill="${v > 70 ? '#9f1239' : '#ff5fa2'}" opacity="${isFinaleHappy || v <= 35 ? '0.96' : '0.52'}" class="anim-float"/>
+        </g>`;
+    }
+
+    const ayuIsCold = v >= 100;
+    const ayuIsPanic = v >= 70 && v < 100;
+    const ayuIsWorried = v >= 36 && v < 70 && !isFinaleHappy;
+    const ayuHeadY = ayuIsCold ? 6 : 0;
+
+    const ayuFaceDetails = (baseY) => {
+      if (ayuIsCold) {
+        return `
+          <path d="M362 ${baseY - 2} L367 ${baseY + 2} M367 ${baseY - 2} L362 ${baseY + 2}" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M375 ${baseY - 2} L380 ${baseY + 2} M380 ${baseY - 2} L375 ${baseY + 2}" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M365 ${baseY + 10} Q371 ${baseY + 6} 377 ${baseY + 10}" stroke="#ff9eb5" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M387 ${baseY - 6} Q391 ${baseY} 387 ${baseY + 4} Q383 ${baseY} 387 ${baseY - 6} Z" fill="#5ce1e6"/>`;
+      }
+      if (ayuIsPanic) {
+        return `
+          <circle cx="364" cy="${baseY}" r="3" fill="#fff"/><circle cx="378" cy="${baseY}" r="3" fill="#fff"/>
+          <circle cx="364" cy="${baseY}" r="1.2" fill="#090616"/><circle cx="378" cy="${baseY}" r="1.2" fill="#090616"/>
+          <ellipse cx="371" cy="${baseY + 9}" rx="4.2" ry="3.2" fill="none" stroke="#ff9eb5" stroke-width="2"/>
+          <path d="M388 ${baseY - 7} Q392 ${baseY - 1} 388 ${baseY + 3} Q384 ${baseY - 1} 388 ${baseY - 7} Z" fill="#5ce1e6"/>`;
+      }
+      if (ayuIsWorried) {
+        return `
+          <line x1="360" y1="${baseY - 6}" x2="367" y2="${baseY - 4}" stroke="#8ec5ff" stroke-width="1.6" stroke-linecap="round"/>
+          <line x1="382" y1="${baseY - 6}" x2="375" y2="${baseY - 4}" stroke="#8ec5ff" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="365" cy="${baseY}" r="2.4" fill="#fff"/><circle cx="377" cy="${baseY}" r="2.4" fill="#fff"/>
+          <path d="M365 ${baseY + 9} Q371 ${baseY + 6} 377 ${baseY + 9}" stroke="#ffd166" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;
+      }
+      return `
+        <circle cx="365" cy="${baseY}" r="2.4" fill="#fff"/><circle cx="377" cy="${baseY}" r="2.4" fill="#fff"/>
+        <path d="M365 ${baseY + 9} Q371 ${baseY + 14} 377 ${baseY + 9}" stroke="#5ce1e6" stroke-width="1.9" fill="none" stroke-linecap="round"/>
+        ${sceneId === 'ball' ? `<polygon points="366,${baseY + 10} 368,${baseY + 15} 370,${baseY + 10}" fill="#fff"/><polygon points="373,${baseY + 10} 375,${baseY + 15} 377,${baseY + 10}" fill="#fff"/>` : ''}`;
+    };
+
+    const ayuJarHead = (sceneId === 'finale' || sceneId === 'ending') ? `
+      <g transform="translate(0, ${ayuHeadY})">
+        <rect x="352" y="72" width="38" height="44" rx="11" fill="#8b5a2b" stroke="#ffd166" stroke-width="2"/>
+        <rect x="358" y="64" width="26" height="8" rx="3" fill="#5c3818" stroke="#ffd166" stroke-width="1.5"/>
+        <rect x="356" y="95" width="30" height="17" rx="5" fill="#4da6ff" opacity="0.55"/>
+        ${ayuFaceDetails(90)}
+      </g>` : `
+      <g transform="translate(0, ${ayuHeadY})">
+        <circle cx="371" cy="94" r="18" fill="#11101d" stroke="#58a6ff" stroke-width="2"/>
+        ${ayuFaceDetails(92)}
+      </g>`;
+
+    const ayuArms = ayuIsCold
+      ? `<line x1="371" y1="128" x2="356" y2="140" stroke="#58a6ff" stroke-width="3.6" stroke-linecap="round"/>
+         <line x1="371" y1="128" x2="362" y2="142" stroke="#58a6ff" stroke-width="3.6" stroke-linecap="round"/>
+         <text x="346" y="138" fill="#ffd166" font-size="13">🙏</text>`
+      : ayuIsPanic
+        ? `<line x1="371" y1="126" x2="344" y2="108" stroke="#58a6ff" stroke-width="3.6" stroke-linecap="round"/>
+           <line x1="371" y1="126" x2="398" y2="108" stroke="#58a6ff" stroke-width="3.6" stroke-linecap="round"/>`
+        : ayuIsWorried
+          ? `<line x1="371" y1="126" x2="346" y2="132" stroke="#58a6ff" stroke-width="3.6" stroke-linecap="round"/>
+             <line x1="371" y1="126" x2="394" y2="144" stroke="#58a6ff" stroke-width="3.6" stroke-linecap="round"/>`
+          : `<line x1="371" y1="126" x2="344" y2="140" stroke="#58a6ff" stroke-width="3.6" stroke-linecap="round"/>
+             <line x1="371" y1="126" x2="396" y2="142" stroke="#58a6ff" stroke-width="3.6" stroke-linecap="round"/>`;
+
+    return `
+      <svg class="stage-svg ${state.shakeStage ? 'anim-shake' : ''}" viewBox="0 0 580 210" role="img" aria-label="${t('小醋与阿屿的万圣鬼屋场景', 'Xiao Cu and A Yu in Vinegar Manor')}">
+        <defs>
+          <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${skyTop}"/>
+            <stop offset="100%" stop-color="${skyBot}"/>
+          </linearGradient>
+          <linearGradient id="jarBodyG" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#a86d3b"/>
+            <stop offset="100%" stop-color="#6b3e1b"/>
+          </linearGradient>
+          <clipPath id="jarClip">
+            <rect x="176" y="76" width="48" height="54" rx="14"/>
+          </clipPath>
+        </defs>
+        <rect width="580" height="210" fill="url(#skyG)"/>
+        ${sceneProp}
+        <ellipse cx="290" cy="184" rx="236" ry="16" fill="${floorCol}" opacity="0.72"/>
+
+        <g transform="translate(0, 4)">
+          <line x1="191" y1="164" x2="188" y2="184" stroke="#f5d0fe" stroke-width="3" stroke-linecap="round"/>
+          <line x1="209" y1="164" x2="212" y2="184" stroke="#f5d0fe" stroke-width="3" stroke-linecap="round"/>
+          <path d="M188 130 L212 130 L224 166 L176 166 Z" fill="#ff6fa8" stroke="#ffd1e8" stroke-width="1.5"/>
+          <line x1="186" y1="138" x2="164" y2="${v >= 70 ? 124 : 150}" stroke="#f5d0fe" stroke-width="3" stroke-linecap="round"/>
+          <line x1="214" y1="138" x2="236" y2="${v >= 70 ? 124 : 150}" stroke="#f5d0fe" stroke-width="3" stroke-linecap="round"/>
+          <rect x="174" y="74" width="52" height="58" rx="16" fill="url(#jarBodyG)" stroke="#ffd166" stroke-width="1.8"/>
+          <g clip-path="url(#jarClip)">
+            <rect x="174" y="${liquidTop}" width="52" height="62" fill="${v >= 75 ? '#ff3b5c' : '#d97706'}" opacity="0.62"/>
+            <circle cx="188" cy="116" r="3.2" fill="#ffd166" class="${bubbleCls1}"/>
+            <circle cx="201" cy="120" r="2.6" fill="#ffe4b5" class="${bubbleCls2}"/>
+            <circle cx="212" cy="115" r="3.5" fill="#ff9eb5" class="anim-bubble-3"/>
+          </g>
+          <path d="M182 86 L182 108" stroke="#fff" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round"/>
+          <g transform="translate(200, ${70 + lidLift}) rotate(${lidTilt})">
+            <rect x="-20" y="-6" width="40" height="9" rx="4" fill="#5a3416" stroke="#ffd166" stroke-width="1.4"/>
+            <circle cx="0" cy="-9" r="4.5" fill="#7c4a21" stroke="#ffd166" stroke-width="1.2"/>
+          </g>
+          <g transform="translate(222, 78) rotate(14)">
+            <ellipse cx="-7" cy="0" rx="7" ry="4.5" fill="#ff5fa2"/>
+            <ellipse cx="7" cy="0" rx="7" ry="4.5" fill="#ff5fa2"/>
+            <circle cx="0" cy="0" r="3.2" fill="#ffd1e8"/>
+          </g>
+          <circle cx="190" cy="104" r="3.3" fill="#160925"/>
+          <circle cx="210" cy="104" r="3.3" fill="#160925"/>
+          <circle cx="189" cy="102.8" r="1.1" fill="#fff"/>
+          <circle cx="209" cy="102.8" r="1.1" fill="#fff"/>
+          <ellipse cx="183" cy="111" rx="4.8" ry="2.6" fill="#ff5fa2" opacity="0.68"/>
+          <ellipse cx="217" cy="111" rx="4.8" ry="2.6" fill="#ff5fa2" opacity="0.68"/>
+          ${showLightTears ? '<path d="M189 109 Q187 116 189 121" stroke="#5ce1e6" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M211 109 Q213 116 211 121" stroke="#5ce1e6" stroke-width="2" fill="none" stroke-linecap="round"/>' : ''}
+          ${showHeavyTears ? '<path d="M189 108 Q185 119 188 128" stroke="#5ce1e6" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M211 108 Q215 119 212 128" stroke="#5ce1e6" stroke-width="3.2" fill="none" stroke-linecap="round"/><circle cx="184" cy="126" r="2.4" fill="#5ce1e6"/><circle cx="216" cy="126" r="2.4" fill="#5ce1e6"/>' : ''}
+          <path d="${cuMouth}" stroke="#160925" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          ${showSteam ? '<text x="164" y="64" fill="#ff5fa2" font-size="14" font-weight="bold">💢</text><text x="228" y="62" fill="#ff8c42" font-size="13" font-weight="bold">♨</text>' : ''}
+          ${showSparkles ? '<text x="156" y="74" fill="#ffd166" font-size="14">✦</text><text x="234" y="72" fill="#5ce1e6" font-size="13">✦</text>' : ''}
+          <text x="200" y="198" fill="#ff9eb5" font-size="11" font-weight="bold" text-anchor="middle">${t('小醋', 'Xiao Cu')}</text>
+        </g>
+
+        <g transform="translate(0, 4)">
+          ${ayuJarHead}
+          <line x1="371" y1="${112 + ayuHeadY}" x2="371" y2="154" stroke="#58a6ff" stroke-width="4" stroke-linecap="round"/>
+          ${ayuArms}
+          <line x1="371" y1="154" x2="357" y2="184" stroke="#58a6ff" stroke-width="3.8" stroke-linecap="round"/>
+          <line x1="371" y1="154" x2="385" y2="184" stroke="#58a6ff" stroke-width="3.8" stroke-linecap="round"/>
+          <text x="371" y="198" fill="#8ec5ff" font-size="11" font-weight="bold" text-anchor="middle">${t('阿屿', 'A Yu')}</text>
+        </g>
+      </svg>`;
+  }
+
+  function rivalTargetText(rivalRank, rivalCold, rivalHell) {
+    const nextMap = {
+      C: { rank: 'B', cap: 70 },
+      B: { rank: 'A', cap: 50 },
+      A: { rank: 'S', cap: 35 },
+      S: { rank: 'SSS', cap: 20 }
+    };
+    if (isEN()) {
+      const modeTag = rivalHell ? 'Hell ' : '';
+      const needMode = rivalHell ? 'You must clear [Hell Mode] and ' : '';
+      const base = `Challenge accepted (Rival: ${modeTag}${rivalRank} · ${rivalCold} Cold War${rivalCold === 1 ? '' : 's'})`;
+      if (rivalRank === 'SSS') {
+        if (rivalCold > 0) return `${base}! 🎯 To beat them: ${needMode}hit rank SSS (Vinegar ≤ 20) with ≤ ${rivalCold - 1} Cold War(s).`;
+        if (rivalHell) return `${base}! 🎯 Rival holds max Hell SSS · 0 Cold Wars—match it with Hell SSS (≤ 20) and 0 Cold Wars to tie!`;
+        return `${base}! 🎯 Rival holds max SSS · 0 Cold Wars—match SSS (0 Cold Wars) to tie, or clear [Hell Mode] to dominate!`;
+      }
+      const nxt = nextMap[rivalRank];
+      const tieHint = rivalCold > 0 ? `, or match ${rivalRank} with ≤ ${rivalCold - 1} Cold War(s)` : '';
+      const hellBonus = rivalHell ? '' : ' (or clear Hell Mode to dominate)';
+      return `${base}! 🎯 To beat them: ${needMode}reach at least rank ${nxt.rank} (Vinegar ≤ ${nxt.cap})${tieHint}${hellBonus}.`;
+    }
+    const modeTag = rivalHell ? '地狱模式 ' : '';
+    const needMode = rivalHell ? '必须用【地狱模式】通关并' : '';
+    const base = `已接下挑战（对方 ${modeTag}${rivalRank} · 冷战 ${rivalCold} 次）`;
+    if (rivalRank === 'SSS') {
+      if (rivalCold > 0) return `${base}！🎯 要赢过 TA：${needMode}拿下 SSS 段位（终局醋意 ≤ 20）且冷战 ≤ ${rivalCold - 1} 次。`;
+      if (rivalHell) return `${base}！🎯 对方已是地狱满级 SSS·零冷战，你必须零冷战通关地狱 SSS（终局醋意 ≤ 20）才能追平！`;
+      return `${base}！🎯 对方已是满级 SSS·零冷战，普通模式需零冷战 SSS 追平，或直接通关【地狱模式】压制取胜！`;
+    }
+    const nxt = nextMap[rivalRank];
+    const tieHint = rivalCold > 0 ? `，或同为 ${rivalRank} 且冷战 ≤ ${rivalCold - 1} 次` : '';
+    const hellBonus = rivalHell ? '' : '（或直接通关地狱模式压制）';
+    return `${base}！🎯 要赢过 TA：${needMode}至少达到 ${nxt.rank} 段位（终局醋意 ≤ ${nxt.cap}）${tieHint}${hellBonus}。`;
+  }
+
+  function vinegarBar(sceneNum, sceneTitle) {
+    const cls = vClass(state.vinegar);
+    const total = activeScenes().length;
+    const ruleText = state.mode === 'hell'
+      ? t(
+          `地狱模式 · 哄对 -10 · 选错 +30 · 自由输入余 ${state.hellFreeLeft}/${HELL_FREE_LIMIT} · 🛡️免死${state.hellGraceUsed ? '已用' : '1/1'}`,
+          `Hell Mode · Good -10 · Wrong +30 · Free-text ${state.hellFreeLeft}/${HELL_FREE_LIMIT} · 🛡️Save ${state.hellGraceUsed ? 'Used' : '1/1'}`
+        )
+      : t(
+          '100 封顶即冷战 · 哄对 -15 · 选错 +20 · 灾难 +30',
+          '100 = Cold War · Good -15 · Mid +20 · Disaster +30'
+        );
+
+    return `
+      <section class="hud-card" aria-label="${t('醋意值状态栏', 'Vinegar Meter HUD')}">
+        <div class="hud-top">
+          <span class="scene-step">${t(`第 ${sceneNum} / ${total} 场 · ${esc(sceneTitle)}`, `Scene ${sceneNum} / ${total} · ${esc(sceneTitle)}`)}</span>
+          <span class="vinegar-readout ${cls}">${t('醋意值', 'Vinegar')} ${state.vinegar} / 100</span>
+        </div>
+        <div class="meter-track" role="progressbar" aria-valuenow="${state.vinegar}" aria-valuemin="0" aria-valuemax="100">
+          <div class="meter-fill ${cls}" style="width:${state.vinegar}%"></div>
+        </div>
+        <div class="hud-hint">
+          <span>${ruleText}</span>
+          <span>${state.rivalCode ? `⚔️ ${t('应战', 'vs')} ${esc(state.rivalCode)} · ` : ''}${t(`本次挑战冷战：${state.coldWarCount} 次`, `Run Cold Wars: ${state.coldWarCount}`)}</span>
+        </div>
+        ${state.mode === 'hell' && !state.resolvedChoice ? `
+          <div class="timer-wrap">
+            <div class="timer-head">
+              <span>${t('🔥 地狱限时（超时直接冷战）', '🔥 Hell Timer (0s = Instant Cold War)')}</span>
+              <span id="timerNum">${state.timerLeft.toFixed(1)}s</span>
+            </div>
+            <div class="timer-track"><div id="timerFill" class="timer-fill" style="width:${Math.max(0, state.timerLeft * 10)}%"></div></div>
+          </div>` : ''}
+      </section>`;
+  }
+
+  function renderTopBar(showBackHome) {
+    return `
+      <header class="top-bar">
+        <span class="badge-event">🎃 KIROWEEN 2026 · COSTUME CONTEST</span>
+        <div class="top-actions">
+          <button id="langBtn" class="pill-btn active" type="button" aria-label="Switch Language">
+            ${isEN() ? '中文' : 'EN'}
+          </button>
+          <button id="soundBtn" class="pill-btn ${state.soundOn ? 'active' : ''}" type="button">
+            ${t(`音效：${state.soundOn ? '开' : '关'}`, `SFX: ${state.soundOn ? 'On' : 'Off'}`)}
+          </button>
+          ${showBackHome ? `<button id="topHomeBtn" class="pill-btn" type="button">${t('回首页', 'Home')}</button>` : ''}
+        </div>
+      </header>`;
+  }
+
+  function rerenderCurrentScreen() {
+    if (state.screen === 'home') renderHome();
+    else if (state.screen === 'scene') { syncShuffledChoices(); renderScene(); }
+    else if (state.screen === 'coldwar') coldWar(state.coldWarReason, true);
+    else if (state.screen === 'ending') finishRun(true);
+  }
+
+  function bindSoundToggle() {
+    const lBtn = document.getElementById('langBtn');
+    if (lBtn) {
+      lBtn.onclick = () => {
+        state.lang = isEN() ? 'zh' : 'en';
+        store.lang = state.lang;
+        saveStore();
+        beep('click');
+        rerenderCurrentScreen();
+      };
+    }
+    const sBtn = document.getElementById('soundBtn');
+    if (sBtn) {
+      sBtn.onclick = () => {
+        state.soundOn = !state.soundOn;
+        if (state.soundOn) beep('click');
+        sBtn.textContent = t(`音效：${state.soundOn ? '开' : '关'}`, `SFX: ${state.soundOn ? 'On' : 'Off'}`);
+        sBtn.classList.toggle('active', state.soundOn);
+      };
+    }
+    const topHome = document.getElementById('topHomeBtn');
+    if (topHome) {
+      topHome.onclick = () => {
+        stopTimer();
+        state.screen = 'home';
+        renderHome();
+      };
+    }
+  }
+
+  function formatBestRankDisplay(rawBest) {
+    if (!rawBest) return '';
+    if (!isEN()) return rawBest;
+    return rawBest.replace('地狱哄王', 'Hell Coax King');
+  }
+
+  function renderAchievementsBlock(highlightFresh) {
+    const unlockedCount = ACHIEVEMENTS.filter(a => store.achievements[a.id]).length;
+    return `
+      <div class="card">
+        <div class="section-h">
+          <span>🏆 ${t(`鬼屋成就（已解锁 ${unlockedCount} / ${ACHIEVEMENTS.length}）`, `Achievements (${unlockedCount} / ${ACHIEVEMENTS.length})`)}</span>
+          ${store.bestRank ? `<span style="font-size:12px;color:var(--cyan)">${t('最佳：', 'Best: ')}${esc(formatBestRankDisplay(store.bestRank))}</span>` : ''}
+        </div>
+        <div class="ach-grid">
+          ${ACHIEVEMENTS.map(a => {
+            const ok = !!store.achievements[a.id];
+            const isNew = highlightFresh && state.newlyUnlocked.includes(a.id);
+            return `
+              <div class="ach-item ${ok ? 'unlocked' : ''} ${isNew ? 'fresh' : ''}">
+                <span class="ach-star">${ok ? '★' : '☆'}</span>
+                <div>
+                  <div class="ach-name">${esc(isEN() ? a.enName : a.name)}${isNew ? `<span class="ach-new">${t('新解锁', 'NEW')}</span>` : ''}</div>
+                  <div class="ach-desc">${esc(isEN() ? a.enDesc : a.desc)}</div>
+                </div>
+              </div>`;
+          }).join('')}
+        </div>
+      </div>`;
+  }
+
+  // --- Screen 1: Home ---
+  function renderHome() {
+    stopTimer();
+    updateAmbientMood();
+    const app = document.getElementById('app');
+    app.innerHTML = `
+      ${renderTopBar(false)}
+      <section class="card">
+        <h1 class="hero-title">${t('醋坛鬼屋', 'Vinegar Manor')}</h1>
+        <p class="hero-sub">${t('Vinegar Manor', '醋坛鬼屋 · Haunted Coaxing Game')}</p>
+        <p class="hero-lead">
+          ${isEN()
+            ? 'In Chinese, <span class="kw-gold">“drinking vinegar” (吃醋)</span> means getting jealous. On Halloween night, <span class="kw-pink">Xiao Cu</span> becomes a bubbling vinegar-jar spirit—guide <span class="kw-cyan">A Yu</span> through <span class="kw-gold">6 haunted rooms</span> to coax her sweet before the jar explodes!'
+            : '万圣夜的鬼屋灯光亮起，<span class="kw-pink">小醋</span>化作爱冒泡的小醋坛灵，<span class="kw-cyan">阿屿</span>必须闯过 <span class="kw-gold">6 个万圣夜名场面</span> 把她哄甜——哄错了，醋坛子就要当场炸锅！'}
+        </p>
+
+        <div class="stage-wrap">
+          ${renderStageSVG('home', state.mode === 'hell' ? 80 : 35, false)}
+          <div class="stage-caption">${t('“今晚 6 关，哄甜有糖，哄歪冷战！”', '“6 haunted rooms tonight—coax her sweet or face the Cold War!”')}</div>
+        </div>
+
+        <div class="mode-grid" role="radiogroup" aria-label="${t('选择游戏模式', 'Choose game mode')}">
+          <button type="button" class="mode-card ${state.mode === 'normal' ? 'selected' : ''}" data-mode="normal">
+            <div class="mode-name"><span>🌙 ${t('普通模式', 'Normal Mode')}</span><span class="mode-tag">${t('推荐', 'Classic')}</span></div>
+            <p class="mode-desc">${t('醋意开局 50 · 不限时 · 哄对 -15 / 选错 +20 / 灾难 +30', 'Start 50 · No timer · Good -15 / Mid +20 / Disaster +30')}</p>
+          </button>
+          <button type="button" class="mode-card hell ${state.mode === 'hell' ? 'selected' : ''}" data-mode="hell">
+            <div class="mode-name"><span>🔥 ${t('地狱模式', 'Hell Mode')}</span><span class="mode-tag">${t('高能', 'Intense')}</span></div>
+            <p class="mode-desc">${t('开局 80 · 每轮 10 秒 · 哄对 -10 / 错 +30 · 自由输入限 2 次 · 1 次险险免死', 'Start 80 · 10s timer · Good -10 / Wrong +30 · 2 Free-texts · 1 Clutch Save')}</p>
+          </button>
+        </div>
+
+        <button id="startBtn" class="btn-primary" type="button">
+          ${state.mode === 'hell' ? t('🔥 闯入地狱鬼屋', '🔥 Enter Hell Mode') : t('🎃 开始万圣探险', '🎃 Enter Vinegar Manor')}
+        </button>
+
+        <div style="margin-top:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+          <button id="howBtn" class="pill-btn" type="button">${state.howOpen ? t('收起玩法说明 ▲', 'Hide Rules ▲') : t('查看玩法说明 ▼', 'How to Play ▼')}</button>
+          <button id="packBtn" class="pill-btn ${state.customPack ? 'active' : ''}" type="button">
+            📦 ${state.customPack ? t(`已载入剧本：${esc(state.customPack.title)}`, `Pack: ${esc(state.customPack.title)}`) : t('剧本包 JSON', 'Scenario Pack (JSON)')}
+          </button>
+        </div>
+
+        <div id="howCard" class="how-box ${state.howOpen ? '' : 'hidden'}">
+          <strong>${t('核心规则（单局约 2–3 分钟，完全离线运行）：', 'Core Rules (~2–3 min run, 100% offline):')}</strong>
+          <ul>
+            <li><strong>${t('三选一 + 自由输入：', '3 Choices + Free-Text:')}</strong>${t('每场 3 个选项顺序随机；也可先在自由输入框写一句哄人话（命中哄人词 -10，未命中 0，踩雷词 +15；地狱模式哄对 -10、自由输入 -5 且全局限 2 次）。', '3 shuffled choices per room, plus a local offline rule engine for custom coaxing (-10 coax, 0 neutral, +15 landmine; Hell Mode: good -10, free-text -5, max 2/run).')}</li>
+            <li><strong>${t('醋意值 0–100：', 'Vinegar Meter 0–100:')}</strong>${t('到达 100 立即触发冷战失败（地狱模式首溢出享 1 次 99/100 险险免死，超时直接冷战）。', 'Hitting 100 triggers Cold War failure (Hell Mode grants one 99/100 clutch save on overflow; timeout = instant Cold War).')}</li>
+            <li><strong>${t('真心翻译 & 哄人小课堂：', 'True Translation & Coaxing Lesson:')}</strong>${t('每场揭晓小醋台词背后的真实心声与沟通技巧。', 'Every room reveals what she really meant and why the right answer works.')}</li>
+            <li><strong>${t('快捷键：', 'Keyboard Shortcuts:')}</strong>${t('场景中可按 1 / 2 / 3 快捷选招，结算后按 Enter 进入下一场。', 'Press 1 / 2 / 3 to pick a choice, and Enter to advance.')}</li>
+          </ul>
+        </div>
+
+        <div id="packCard" class="pack-box ${state.packOpen ? '' : 'hidden'}">
+          <strong>${t('📦 轻量剧本包（JSON 导入 / 导出）', '📦 Custom Scenario Pack (JSON Import / Export)')}</strong>
+          <div style="margin-top:4px;">${t('可导出当前 6 场剧本为 JSON 模板，或导入自定义 6 场景情绪剧本（全部字段自动转义防注入）。', 'Export the current 6 rooms as a JSON template, or import your own 6-scene pack (strictly validated & escaped).')}</div>
+          <div class="pack-actions">
+            <button id="packExportBtn" class="pill-btn" type="button">⬇ ${t('导出当前剧本 JSON', 'Export JSON')}</button>
+            <label class="pill-btn" style="display:inline-block;">
+              ⬆ ${t('从文件导入', 'Import File')}
+              <input id="packFile" type="file" accept=".json,application/json" style="display:none">
+            </label>
+            ${state.customPack ? `<button id="packResetBtn" class="pill-btn" type="button">↺ ${t('恢复默认剧本', 'Reset Default')}</button>` : ''}
+          </div>
+          <textarea id="packPaste" class="pack-textarea" placeholder="${t('或直接粘贴完整 6 场景剧本 JSON 后点击应用…', 'Or paste a 6-scene JSON pack here and click Apply…')}"></textarea>
+          <div class="pack-actions">
+            <button id="packApplyBtn" class="free-send" type="button">${t('应用粘贴的 JSON', 'Apply Pasted JSON')}</button>
+          </div>
+          <div id="packMsg" class="free-msg ${state.packMsg ? state.packMsg.cls : 'hidden'}">${state.packMsg ? esc(state.packMsg.text) : ''}</div>
+        </div>
+      </section>
+
+      <section class="card rival-card">
+        <div class="section-h">
+          <span>⚔️ ${t('战书应战', 'Challenge Code Duel')}</span>
+          <span style="font-size:12px;color:var(--text-dim)">${t('收到对方的战书码？贴进来比一场', 'Paste a friend’s code to duel')}</span>
+        </div>
+        <div class="rival-row">
+          <input id="rivalInput" class="free-input" type="text" maxlength="40" value="${state.rivalCode ? esc(state.rivalCode) : ''}" placeholder="${t('粘贴战书码，如 manor.SSS.0 或 manor.HELL.S.0', 'Paste code, e.g. manor.SSS.0 or manor.HELL.S.0')}" autocomplete="off">
+          <button id="rivalBtn" class="free-send" type="button">${t('应战', 'Duel')}</button>
+        </div>
+        <div id="rivalMsg" class="free-msg ${state.rivalCode ? 'good' : 'hidden'}">${state.rivalCode ? esc(rivalTargetText(state.rivalRank, state.rivalCold, state.rivalHell)) : ''}</div>
+      </section>
+
+      <section class="card">
+        <div class="section-h">
+          <span>🏅 ${t('通关段位说明', 'Rank Thresholds')}</span>
+          <span style="font-size:12px;color:var(--text-dim)">${t('按终局醋意值评定', 'Based on final Vinegar')}</span>
+        </div>
+        <div class="rank-pills">
+          <div class="rank-pill"><strong>SSS</strong><span>≤ 20 · ${t('万圣节之吻', 'Kiss')}</span></div>
+          <div class="rank-pill"><strong>S</strong><span>≤ 35 · ${t('糖霜满罐', 'Sweet')}</span></div>
+          <div class="rank-pill"><strong>A</strong><span>≤ 50 · ${t('化险为夷', 'Safe')}</span></div>
+          <div class="rank-pill"><strong>B</strong><span>≤ 70 · ${t('勉强过关', 'Close')}</span></div>
+          <div class="rank-pill"><strong>C</strong><span>&gt; 70 · ${t('差点冷战', 'Brink')}</span></div>
+        </div>
+      </section>
+
+      ${renderAchievementsBlock(false)}
+      <footer class="footer-note">${t('Vinegar Manor · 醋坛鬼屋 ｜ 原创角色 小醋 × 阿屿 ｜ 零外部请求单文件 H5', 'Vinegar Manor · 醋坛鬼屋 | Original IP Xiao Cu × A Yu | Zero-Network Single-File HTML5')}</footer>
+    `;
+
+    bindSoundToggle();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    app.querySelectorAll('.mode-card').forEach(btn => {
+      btn.onclick = () => { state.mode = btn.dataset.mode; beep('click'); renderHome(); };
+    });
+    document.getElementById('howBtn').onclick = () => {
+      state.howOpen = !state.howOpen;
+      document.getElementById('howCard').classList.toggle('hidden', !state.howOpen);
+      document.getElementById('howBtn').textContent = state.howOpen ? t('收起玩法说明 ▲', 'Hide Rules ▲') : t('查看玩法说明 ▼', 'How to Play ▼');
+    };
+    document.getElementById('packBtn').onclick = () => {
+      state.packOpen = !state.packOpen;
+      document.getElementById('packCard').classList.toggle('hidden', !state.packOpen);
+    };
+    document.getElementById('packExportBtn').onclick = () => {
+      const jsonStr = exportScenarioPack();
+      try {
+        const blob = new Blob([jsonStr], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'vinegar-manor-pack.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      } catch (_) {}
+      const ta = document.getElementById('packPaste');
+      if (ta) ta.value = jsonStr;
+      state.packMsg = { cls: 'good', text: t('已导出当前 6 场景剧本 JSON（并同步填入下方文本框）。', 'Exported current 6-scene pack JSON (also copied into the box below).') };
+      const pm = document.getElementById('packMsg');
+      if (pm) { pm.className = 'free-msg good'; pm.textContent = state.packMsg.text; }
+    };
+    const packFile = document.getElementById('packFile');
+    if (packFile) {
+      packFile.onchange = (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const res = importScenarioPack(reader.result);
+          state.packMsg = res.ok
+            ? { cls: 'good', text: t(`已载入自定义剧本「${res.title}」，点击开始即可游玩！`, `Loaded custom pack "${res.title}"! Click Start to play.`) }
+            : { cls: 'bad', text: res.error };
+          renderHome();
+        };
+        reader.readAsText(file, 'utf-8');
+      };
+    }
+    const packApply = document.getElementById('packApplyBtn');
+    if (packApply) {
+      packApply.onclick = () => {
+        const raw = (document.getElementById('packPaste')?.value || '').trim();
+        const res = importScenarioPack(raw);
+        state.packMsg = res.ok
+          ? { cls: 'good', text: t(`已载入自定义剧本「${res.title}」，点击开始即可游玩！`, `Loaded custom pack "${res.title}"! Click Start to play.`) }
+          : { cls: 'bad', text: res.error };
+        renderHome();
+      };
+    }
+    const packReset = document.getElementById('packResetBtn');
+    if (packReset) {
+      packReset.onclick = () => {
+        state.customPack = null;
+        state.packMsg = { cls: 'neutral', text: t('已恢复官方默认万圣夜剧本。', 'Restored default Halloween Manor pack.') };
+        renderHome();
+      };
+    }
+
+    document.getElementById('startBtn').onclick = () => {
+      state.coldWarCount = 0;
+      newRun(state.mode);
+    };
+    const rBtn = document.getElementById('rivalBtn');
+    if (rBtn) rBtn.onclick = () => {
+      const inp = document.getElementById('rivalInput');
+      const msg = document.getElementById('rivalMsg');
+      const val = (inp.value || '').trim();
+      const m = val.match(/^manor\.(HELL\.)?(SSS|S|A|B|C)\.(\d+)$/);
+      if (!m) {
+        msg.className = 'free-msg bad';
+        msg.textContent = t(
+          '战书码格式不对，应为 manor.段位.冷战次数（如 manor.SSS.0 或 manor.HELL.S.0）',
+          'Invalid code format—expected manor.RANK.COLDWARS (e.g. manor.SSS.0 or manor.HELL.S.0)'
+        );
+        return;
+      }
+      state.rivalCode = val;
+      state.rivalHell = !!m[1];
+      state.rivalRank = m[2];
+      state.rivalCold = Number(m[3]);
+      msg.className = 'free-msg good';
+      msg.textContent = rivalTargetText(state.rivalRank, state.rivalCold, state.rivalHell);
+      beep('good');
+    };
+  }
+
+  // --- Screen 2: Scene ---
+  function startHellTimer() {
+    stopTimer();
+    if (state.mode !== 'hell' || state.resolvedChoice) return;
+    state.timerLeft = 10.0;
+    let lastWhole = 10;
+    state.timerHandle = setInterval(() => {
+      state.timerLeft = Math.max(0, state.timerLeft - 0.1);
+      const fill = document.getElementById('timerFill');
+      const num = document.getElementById('timerNum');
+      if (fill) fill.style.width = `${Math.max(0, state.timerLeft * 10)}%`;
+      if (num) num.textContent = `${state.timerLeft.toFixed(1)}s`;
+      const whole = Math.ceil(state.timerLeft);
+      if (whole <= 3 && whole > 0 && whole !== lastWhole) { lastWhole = whole; beep('tick'); }
+      if (state.timerLeft <= 0) {
+        stopTimer();
+        state.vinegar = 100;
+        coldWar('timeout');
+      }
+    }, 100);
+  }
+
+  function renderScene() {
+    updateAmbientMood();
+    const scenes = activeScenes();
+    const scene = scenes[state.sceneIdx];
+    const app = document.getElementById('app');
+    const resolved = state.resolvedChoice;
+    const isFinaleHappy = scene.id === 'finale' && resolved && resolved.choice.type === 'good';
+    const storyHtml = state.customPack ? esc(scene.story) : scene.story;
+
+    app.innerHTML = `
+      ${renderTopBar(true)}
+      ${vinegarBar(state.sceneIdx + 1, scene.title)}
+
+      <section class="card">
+        <div class="stage-wrap">
+          ${renderStageSVG(scene.id, state.vinegar, isFinaleHappy)}
+          <div class="stage-caption">${esc(scene.caption)}</div>
+        </div>
+
+        <h2 class="scene-title">${t(`场景 ${state.sceneIdx + 1} · ${esc(scene.title)}`, `Scene ${state.sceneIdx + 1} · ${esc(scene.title)}`)}</h2>
+        <p class="story-text">${scene.id === 'finale' && !resolved ? finaleIntro(state.vinegar) + ' ' : ''}${storyHtml}</p>
+
+        <div class="bubble-stack">
+          <div class="bubble bubble-ayu">
+            <span class="bubble-who">💙 ${t('阿屿', 'A Yu')}</span>
+            ${esc(scene.ayuLine)}
+          </div>
+          <div class="bubble bubble-cu">
+            <span class="bubble-who">🏺 ${t('小醋', 'Xiao Cu')}</span>
+            ${esc(scene.cuLine)}
+          </div>
+        </div>
+
+        <div class="prompt-q">${t('轮到你接招了——先写一句哄她，或直接选招：', 'Your move—type a coaxing line first, or pick a reply:')}</div>
+        <div class="free-box" style="margin-bottom:12px;">
+          <div class="free-label">
+            <span>💬 ${t('自由输入哄人话（本地词库即时打分）', 'Free-Text Coaxing (Offline Rule Engine)')}</span>
+            <span>${
+              state.freeUsedThisScene
+                ? t('本场已发送', 'Used this scene')
+                : (state.mode === 'hell'
+                    ? (state.hellFreeLeft > 0
+                        ? t(`本局余 ${state.hellFreeLeft}/${HELL_FREE_LIMIT} 次 · 好话 -5 / 雷词 +15`, `${state.hellFreeLeft}/${HELL_FREE_LIMIT} left · Coax -5 / Mine +15`)
+                        : t('地狱模式本局 2 次已用完', 'Hell Mode 2-use limit reached'))
+                    : t('好话 -10 / 雷词 +15', 'Coax -10 / Mine +15'))
+            }</span>
+          </div>
+          <div class="free-row">
+            <input id="freeInput" class="free-input" type="text" maxlength="60"
+              placeholder="${state.mode === 'hell' && state.hellFreeLeft <= 0
+                ? t('地狱模式本局自由输入次数已耗尽，请直接选招！', 'Hell Mode free-text limit used up—pick a reply below!')
+                : t('自己写一句哄她的话（如：只喜欢你、抱抱、开场舞留给你）…', 'Type your own line (e.g. only you, sorry, hug, first dance)…')}"
+              ${resolved || state.freeUsedThisScene || (state.mode === 'hell' && state.hellFreeLeft <= 0) ? 'disabled' : ''}>
+            <button id="freeSend" class="free-send" type="button" ${resolved || state.freeUsedThisScene || (state.mode === 'hell' && state.hellFreeLeft <= 0) ? 'disabled' : ''}>${t('发送', 'Send')}</button>
+          </div>
+          <div id="freeMsg" class="free-msg ${state.freeFeedback ? state.freeFeedback.cls : 'hidden'}">
+            ${state.freeFeedback ? esc(state.freeFeedback.text) : ''}
+          </div>
+        </div>
+
+        <div class="choice-list">
+          ${state.shuffledChoices.map((ch, idx) => {
+            const labels = ['A', 'B', 'C'];
+            let pickedCls = '';
+            if (resolved && resolved.choiceIdx === idx) {
+              pickedCls = ch.type === 'good' ? 'picked-good' : ch.type === 'mid' ? 'picked-mid' : 'picked-bad';
+            }
+            return `
+              <button type="button" class="choice-btn ${pickedCls}" data-cidx="${idx}" ${resolved ? 'disabled' : ''}>
+                <span class="choice-idx">${labels[idx]}</span>
+                <span>${esc(ch.text)}</span>
+              </button>`;
+          }).join('')}
+        </div>
+
+        <div class="kbd-hint">${t('⌨️ 快捷操作：按 1 / 2 / 3 选招 · 结算后按 Enter 进入下一场', '⌨️ Shortcuts: Press 1 / 2 / 3 to choose · Press Enter to continue')}</div>
+
+        <div id="sceneEnd" class="scene-end ${resolved ? '' : 'hidden'}">
+          ${resolved ? buildSceneEndHTML(resolved) : ''}
+        </div>
+      </section>
+    `;
+
+    bindSoundToggle();
+
+    if (!resolved) {
+      app.querySelectorAll('.choice-btn').forEach(btn => {
+        btn.onclick = () => resolveChoice(Number(btn.dataset.cidx));
+      });
+      const fSend = document.getElementById('freeSend');
+      const fInput = document.getElementById('freeInput');
+      if (fSend && fInput) {
+        fSend.onclick = () => submitFree();
+        fInput.addEventListener('keydown', e => {
+          if (e.key === 'Enter') { e.preventDefault(); submitFree(); }
+        });
+      }
+      if (state.mode === 'hell' && !state.timerHandle) startHellTimer();
+    } else {
+      const nextBtn = document.getElementById('nextBtn');
+      if (nextBtn) {
+        nextBtn.onclick = () => {
+          beep('click');
+          if (state.sceneIdx + 1 < scenes.length) {
+            state.sceneIdx += 1;
+            state.freeUsedThisScene = false;
+            state.freeFeedback = null;
+            state.resolvedChoice = null;
+            state.shakeStage = false;
+            state.choiceOrder = shuffle([0, 1, 2]);
+            syncShuffledChoices();
+            renderScene();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          } else {
+            finishRun(false);
+          }
+        };
+      }
+    }
+  }
+
+  function buildSceneEndHTML(resolved) {
+    const { choice, delta } = resolved;
+    const scenes = activeScenes();
+    const cls = choice.type === 'good' ? 'good' : choice.type === 'mid' ? 'mid' : 'bad';
+    const sign = delta > 0 ? `+${delta}` : `${delta}`;
+    const isLast = state.sceneIdx + 1 >= scenes.length;
+    return `
+      ${state.clutchNotice ? `<div class="delta-banner bad"><span>${esc(state.clutchNotice)}</span><span class="delta-chip">99/100</span></div>` : ''}
+      <div class="delta-banner ${cls}">
+        <span>${esc(choice.reply)}</span>
+        <span class="delta-chip">${t('醋意', 'Vinegar')} ${sign}</span>
+      </div>
+      <div class="insight-card insight-trans">
+        <span class="insight-title">🔮 ${t('真心翻译（这句话的真实意思是……）', 'True Translation (What she really meant…)')}</span>
+        ${esc(choice.trans)}
+      </div>
+      <div class="insight-card insight-lesson">
+        <span class="insight-title">💡 ${t('哄人小课堂（为什么对 / 错在哪）', 'Coaxing Lesson (Why it worked / backfired)')}</span>
+        ${esc(choice.lesson)}
+      </div>
+      <button id="nextBtn" class="btn-primary" type="button">
+        ${isLast ? t('✨ 揭晓万圣夜结局', '✨ Reveal Halloween Ending') : t(`前往第 ${state.sceneIdx + 2} 场：${esc(scenes[state.sceneIdx + 1].title)} →`, `Next Room (${state.sceneIdx + 2}/6): ${esc(scenes[state.sceneIdx + 1].title)} →`)}
+      </button>
+    `;
+  }
+
+  function submitFree() {
+    if (state.freeUsedThisScene || state.resolvedChoice) return;
+    if (state.mode === 'hell' && state.hellFreeLeft <= 0) return;
+    const input = document.getElementById('freeInput');
+    if (!input) return;
+    const val = input.value.trim();
+    if (!val) {
+      state.freeFeedback = { cls: 'neutral', text: t('先写一句你想对小醋说的话再发送哦~', 'Type a short line for Xiao Cu before sending~') };
+      const msg = document.getElementById('freeMsg');
+      if (msg) { msg.className = 'free-msg neutral'; msg.textContent = state.freeFeedback.text; }
+      return;
+    }
+
+    const res = scoreFree(val);
+    state.freeUsedThisScene = true;
+    if (state.mode === 'hell') state.hellFreeLeft = Math.max(0, state.hellFreeLeft - 1);
+    state.vinegar = clampVinegar(state.vinegar + res.delta);
+
+    if (res.kind === 'good') {
+      state.freeHits += 1;
+      state.shakeStage = false;
+      beep('good');
+      state.freeFeedback = {
+        cls: 'good',
+        text: t(
+          `命中哄人词「${res.word}」！小醋的坛盖悄悄落回一点（醋意 ${res.delta}）。请继续选择下方行动推进剧情。`,
+          `Matched coaxing phrase "${res.word}"! Her jar lid settles a bit (Vinegar ${res.delta}). Pick a reply below to continue.`
+        )
+      };
+    } else if (res.kind === 'bad') {
+      state.shakeStage = true;
+      beep('bad');
+      state.freeFeedback = {
+        cls: 'bad',
+        text: t(
+          `踩中雷区词「${res.word}」！坛子里酸泡瞬间炸开（醋意 +${res.delta}）！`,
+          `Hit landmine "${res.word}"! Sour bubbles erupt inside the jar (Vinegar +${res.delta})!`
+        )
+      };
+    } else if (res.kind === 'negated') {
+      state.shakeStage = false;
+      beep('click');
+      state.freeFeedback = {
+        cls: 'neutral',
+        text: t(
+          '小醋皱了皱眉：“话里带着否定，可不算真哄我哦！”（否定句不计哄人分，醋意 +0）。请继续选择下方选项。',
+          'Xiao Cu squints: “Negated lines don’t count as real coaxing!” (Negation guard triggered, Vinegar +0). Pick a reply below.'
+        )
+      };
+    } else {
+      state.shakeStage = false;
+      beep('click');
+      state.freeFeedback = {
+        cls: 'neutral',
+        text: t(
+          '小醋眨了眨眼，似乎还在等你拿出更有诚意的话（未命中关键词，醋意 +0）。请继续选择下方选项。',
+          'Xiao Cu blinks, waiting for something more heartfelt (no keyword match, Vinegar +0). Pick a reply below.'
+        )
+      };
+    }
+
+    if (state.vinegar >= 100) {
+      if (state.mode === 'hell' && !state.hellGraceUsed) {
+        state.hellGraceUsed = true;
+        state.vinegar = 99;
+        state.freeFeedback = {
+          cls: 'bad',
+          text: t(
+            '⚠️ 坛盖险险挂住！踩雷冲顶但卡在 99/100（本局免死已用完，再错或超时必炸！）',
+            '⚠️ Clutch Save! The lid barely caught at 99/100 (1-time save used—any next slip or timeout = Cold War!)'
+          )
+        };
+      } else {
+        stopTimer();
+        coldWar('vinegar');
+        return;
+      }
+    }
+
+    const savedLeft = state.timerLeft;
+    renderScene();
+    if (state.mode === 'hell') {
+      state.timerLeft = savedLeft;
+      const fill = document.getElementById('timerFill');
+      const num = document.getElementById('timerNum');
+      if (fill) fill.style.width = `${Math.max(0, state.timerLeft * 10)}%`;
+      if (num) num.textContent = `${state.timerLeft.toFixed(1)}s`;
+    }
+  }
+
+  function resolveChoice(cidx) {
+    if (state.resolvedChoice) return;
+    stopTimer();
+    const choice = state.shuffledChoices[cidx];
+    if (!choice) return;
+
+    let delta = 0;
+    if (choice.type === 'good') {
+      delta = state.mode === 'hell' ? -10 : -15;
+      state.goodCount += 1;
+      state.shakeStage = false;
+      beep('good');
+    } else if (choice.type === 'mid') {
+      delta = state.mode === 'hell' ? 30 : 20;
+      state.shakeStage = true;
+      beep('mid');
+    } else {
+      delta = 30;
+      state.shakeStage = true;
+      beep('bad');
+    }
+
+    state.clutchNotice = '';
+    state.vinegar = clampVinegar(state.vinegar + delta);
+    if (state.vinegar >= 100) {
+      if (state.mode === 'hell' && !state.hellGraceUsed) {
+        state.hellGraceUsed = true;
+        state.vinegar = 99;
+        state.clutchNotice = t(
+          '⚠️ 坛盖险险挂住！醋意卡在 99 / 100（本局 1 次免死已用完，接下来再错或超时就真炸锅了！）',
+          '⚠️ Clutch Save! The lid barely caught at 99 / 100 (your 1-time Hell save is used—one more slip or timeout = Cold War!)'
+        );
+      } else {
+        coldWar('vinegar');
+        return;
+      }
+    }
+
+    state.resolvedChoice = { choiceIdx: cidx, choice, delta };
+    showSceneEnd();
+  }
+
+  function showSceneEnd() {
+    renderScene();
+    const endBox = document.getElementById('sceneEnd');
+    if (endBox) endBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  // --- Screen 3: Cold War ---
+  function coldWar(reason, isLangRefresh) {
+    stopTimer();
+    state.screen = 'coldwar';
+    state.coldWarReason = reason || 'vinegar';
+    if (!isLangRefresh) {
+      state.coldWarCount += 1;
+      state.shakeStage = true;
+      beep('bad');
+    }
+    updateAmbientMood();
+
+    const scene = activeScenes()[state.sceneIdx] || activeScenes()[0];
+    const reasonMsg = state.coldWarReason === 'timeout'
+      ? t(
+          '地狱模式 10 秒倒计时归零！你迟疑太久，小醋以为你在敷衍，醋坛子直接炸锅！',
+          'Hell Mode’s 10-second timer hit zero! Hesitating too long made Xiao Cu think you were dodging—the jar exploded!'
+        )
+      : t(
+          `在第 ${state.sceneIdx + 1} 场「${scene.title}」，醋意值冲破 100 封顶！小醋的坛盖彻底飞上天花板，万圣夜进入冷战结界。`,
+          `In Room ${state.sceneIdx + 1} (${scene.title}), Vinegar hit 100! Xiao Cu’s lid blasted into the rafters—welcome to the Cold War.`
+        );
+
+    const app = document.getElementById('app');
+    app.innerHTML = `
+      ${renderTopBar(true)}
+      <section class="card card-dark">
+        <div class="stage-wrap">
+          ${renderStageSVG(scene.id, 100, false)}
+          <div class="stage-caption">${t('“砰——！100% 醋意爆表，今晚冷战！”', '“BOOM! 100% Vinegar—Cold War tonight!”')}</div>
+        </div>
+        <div class="rank-hero">
+          <div class="rank-stamp hell-crown">${t('冷战收场', 'COLD WAR')}</div>
+          <h2 class="rank-name">${t('醋坛炸锅了！', 'The Vinegar Jar Exploded!')}</h2>
+          <p class="rank-summary">${esc(reasonMsg)}</p>
+          <p style="font-size:12.5px;color:var(--gold);margin:-6px 0 12px;">${t(
+            `本次挑战已累计冷战 ${state.coldWarCount} 次（重开后继续累计，通关战书码将如实记录）`,
+            `Run Cold Wars so far: ${state.coldWarCount} (carries across retries and is recorded in your final challenge code)`
+          )}</p>
+        </div>
+        <div class="insight-card insight-lesson" style="margin-bottom:14px;">
+          <span class="insight-title">💡 ${t('急救提示', 'Recovery Tip')}</span>
+          ${t(
+            '别慌！重开后优先给足“唯一优先级”与“坦诚边界”，善用自由输入说出暖心关键词（如“只喜欢你”“抱抱”“留给你”），就能稳稳压住醋意值。',
+            'Don’t panic! Retry and prioritize exclusivity + immediate honesty, and use free-text coaxing (“only you”, “sorry”, “hug”) to keep the meter low.'
+          )}
+        </div>
+        <div class="btn-row">
+          <button id="retryBtn" class="btn-primary" type="button">🔄 ${t('立刻重开本模式', 'Retry This Mode')}</button>
+          <button id="homeBtn" class="btn-secondary" type="button">🏠 ${t('返回首页', 'Back to Home')}</button>
+        </div>
+      </section>
+    `;
+
+    bindSoundToggle();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    document.getElementById('retryBtn').onclick = () => newRun(state.mode);
+    document.getElementById('homeBtn').onclick = () => { state.screen = 'home'; renderHome(); };
+  }
+
+  // --- Screen 4: Ending ---
+  function versusLine() {
+    const isHell = state.mode === 'hell';
+    const myRank = rankOf(state.vinegar).code;
+    const myScore = rankScoreOf(myRank, isHell);
+    const theirScore = rankScoreOf(state.rivalRank, state.rivalHell);
+    let verdict;
+    if (isEN()) {
+      if (myScore > theirScore) verdict = (isHell && !state.rivalHell) ? '🏆 You crushed them in Hell Mode!' : '🏆 You beat them!';
+      else if (myScore === theirScore && state.coldWarCount < state.rivalCold) verdict = '🏆 You beat them! (Fewer Cold Wars)';
+      else if (myScore === theirScore && state.coldWarCount === state.rivalCold) verdict = '🤝 Dead tie! Rematch to settle it.';
+      else if (!isHell && state.rivalHell) verdict = '🔥 Rival set a Hell Mode code—switch to Hell Mode to beat them!';
+      else verdict = '💪 Rival still leads—run it back!';
+      const theirMode = state.rivalHell ? 'Hell ' : '';
+      return `⚔️ vs ${esc(state.rivalCode)} (Rival: ${theirMode}${esc(state.rivalRank)} · ${state.rivalCold} Cold War${state.rivalCold === 1 ? '' : 's'}) — ${verdict}`;
+    }
+    if (myScore > theirScore) verdict = (isHell && !state.rivalHell) ? '🏆 你用地狱模式成功压制了 TA！' : '🏆 你赢过 TA 啦！';
+    else if (myScore === theirScore && state.coldWarCount < state.rivalCold) verdict = '🏆 你赢过 TA 啦！（同模式同段位，冷战更少）';
+    else if (myScore === theirScore && state.coldWarCount === state.rivalCold) verdict = '🤝 打平！再来一局分胜负。';
+    else if (!isHell && state.rivalHell) verdict = '🔥 对方是地狱模式战书，普通模式无法赢下，切地狱模式应战吧！';
+    else verdict = '💪 TA 目前领先，再战一局赢回来！';
+    const theirMode = state.rivalHell ? '地狱 ' : '';
+    return '⚔️ 应战 ' + esc(state.rivalCode) + '（对方 ' + theirMode + esc(state.rivalRank) + ' · 冷战 ' + state.rivalCold + ' 次）——' + verdict;
+  }
+
+  function buildSSSShower() {
+    const icons = ['🍬', '💖', '✦', '🎃', '🍬', '💖', '✦', '🍭', '💖', '✦', '🍬', '💖'];
+    return `<div class="sss-shower" aria-hidden="true">${icons.map((ic, i) =>
+      `<span class="sss-drop" style="left:${6 + i * 8}%;animation-delay:${(i % 5) * 0.18}s">${ic}</span>`
+    ).join('')}</div>`;
+  }
+
+  function finishRun(isLangRefresh) {
+    stopTimer();
+    state.screen = 'ending';
+    const rank = rankOf(state.vinegar);
+    const isHell = state.mode === 'hell';
+    const challengeCode = isHell
+      ? `manor.HELL.${rank.code}.${state.coldWarCount}`
+      : `manor.${rank.code}.${state.coldWarCount}`;
+
+    if (!isLangRefresh) {
+      beep('win');
+      unlock('finish');
+      if (rank.code === 'SSS') unlock('sss');
+      if (state.coldWarCount === 0) unlock('nocool');
+      if (state.freeHits >= 3) unlock('free3');
+      if (isHell) unlock('hell');
+      if (state.goodCount === activeScenes().length) unlock('allgood');
+      if (state.vinegar <= 10) unlock('low10');
+
+      store.runs += 1;
+      const curScore = rankScoreOf(rank.code, isHell);
+      const prevScore = typeof store.bestScore === 'number' ? store.bestScore : rankScoreOfLabel(store.bestRank);
+      if (!store.bestRank || curScore >= prevScore) {
+        store.bestScore = curScore;
+        store.bestRank = isHell ? `地狱哄王 (${rank.code})` : rank.code;
+      }
+      if (store.bestVinegar === null || state.vinegar < store.bestVinegar) {
+        store.bestVinegar = state.vinegar;
+      }
+      saveStore();
+    }
+    updateAmbientMood();
+
+    const displayRank = isHell ? t(`地狱哄王 (${rank.code})`, `Hell Coax King (${rank.code})`) : rank.code;
+    const endStory = isEN() ? ENDINGS_EN[rank.code].text : ENDINGS[rank.code].text;
+    const endCaptions = isEN()
+      ? { SSS: '“Tonight’s vinegar turned to pure sugar!”', S: '“Sweet notes on her lid—sugar overload!”', A: '“Tiny tab noted—next first dance is hers!”', B: '“Still pouting, still walking together~”', C: '“Still steaming… double the coaxing tomorrow!”' }
+      : { SSS: '“今晚的醋，全酿成了糖！”', S: '“坛盖贴满小纸条，甜度超标！”', A: '“小账本记好啦，下次开场舞归我！”', B: '“气还没全消，但路还是一起走～”', C: '“坛盖还在冒烟……明天记得加倍哄！”' };
+
+    const app = document.getElementById('app');
+    app.innerHTML = `
+      ${rank.code === 'SSS' && !isLangRefresh ? buildSSSShower() : ''}
+      ${renderTopBar(true)}
+      <section class="card card-dark">
+        <div class="stage-wrap">
+          ${renderStageSVG('ending', state.vinegar, rank.code === 'SSS' || rank.code === 'S')}
+          <div class="stage-caption">${endCaptions[rank.code] || t('“闯过六重醋雾，万圣夜通关！”', '“Manor cleared!”')}</div>
+        </div>
+
+        <div class="rank-hero">
+          <div class="rank-stamp ${isHell ? 'hell-crown' : ''}">${isHell ? t('地狱哄王', 'Hell Coax King') : rank.code}</div>
+          <h2 class="rank-name">${isHell ? t(`🔥 专属段位：地狱哄王（${rank.code}）`, `🔥 Exclusive Title: Hell Coax King (${rank.code})`) : esc(rank.label)}</h2>
+          <p class="rank-summary">${esc(rank.desc)}</p>
+        </div>
+
+        <div class="end-story">🌙 ${esc(endStory)}</div>
+
+        <div class="stats-strip">
+          <div class="stat-cell"><strong>${state.vinegar}</strong><span>${t('终局醋意值', 'Final Vinegar')}</span></div>
+          <div class="stat-cell"><strong>${state.goodCount} / ${activeScenes().length}</strong><span>${t('最佳选项命中', 'Best Choices')}</span></div>
+          <div class="stat-cell"><strong>${state.freeHits}</strong><span>${t('自由输入命中', 'Free-Text Hits')}</span></div>
+        </div>
+
+        <div class="code-panel">
+          <div style="font-size:12.5px;color:var(--text-sub);">💌 ${t('战书码（发给对象，比比谁哄得更甜）：', 'Challenge Code (send to a friend to duel):')}</div>
+          <div class="code-row">
+            <span id="codeBox" class="code-value">${esc(challengeCode)}</span>
+            <button id="copyBtn" class="copy-btn" type="button">${t('复制战书码', 'Copy Code')}</button>
+          </div>
+        </div>
+
+        ${state.rivalCode ? `<div class="versus-line">${versusLine()}</div>` : ''}
+
+        <div class="btn-row">
+          <button id="againBtn" class="btn-primary" type="button">🎃 ${t('再玩一次', 'Play Again')}</button>
+          <button id="homeBtn2" class="btn-secondary" type="button">🏠 ${t('回首页', 'Home')}</button>
+        </div>
+      </section>
+
+      ${renderAchievementsBlock(true)}
+    `;
+
+    bindSoundToggle();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+
+    document.getElementById('copyBtn').onclick = () => {
+      const shareText = isEN()
+        ? `I cleared Vinegar Manor with [${displayRank}] (Final Vinegar: ${state.vinegar})! Challenge code: ${challengeCode} — dare to coax better?`
+        : `我在《醋坛鬼屋 · Vinegar Manor》拿到【${displayRank}】（终局醋意 ${state.vinegar}），战书码：${challengeCode} — 敢不敢来比比谁哄得更好？`;
+      const btn = document.getElementById('copyBtn');
+      const done = () => {
+        if (btn) {
+          btn.textContent = t('已复制 ✓', 'Copied ✓');
+          setTimeout(() => { btn.textContent = t('复制战书码', 'Copy Code'); }, 1800);
+        }
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shareText).then(done).catch(() => { fallbackCopy(shareText); done(); });
+      } else { fallbackCopy(shareText); done(); }
+    };
+
+    document.getElementById('againBtn').onclick = () => { state.coldWarCount = 0; newRun(state.mode); };
+    document.getElementById('homeBtn2').onclick = () => { state.screen = 'home'; renderHome(); };
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (_) {}
+    document.body.removeChild(ta);
+  }
+
+  // Global keyboard shortcuts (1/2/3 to pick choice, Enter to continue; ignored inside text inputs)
+  document.addEventListener('keydown', (e) => {
+    const tag = (document.activeElement && document.activeElement.tagName || '').toUpperCase();
+    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+    if (state.screen !== 'scene') return;
+    if (!state.resolvedChoice && (e.key === '1' || e.key === '2' || e.key === '3')) {
+      e.preventDefault();
+      resolveChoice(Number(e.key) - 1);
+    } else if (state.resolvedChoice && e.key === 'Enter') {
+      const nb = document.getElementById('nextBtn');
+      if (nb) { e.preventDefault(); nb.click(); }
+    }
+  });
+
+  // Expose minimal read-only + test hooks (backwards-compatible with v1-v4)
+  window.__VINEGAR_MANOR__ = {
+    getState: () => ({ ...state }),
+    getScenes: () => activeScenes().map(s => s.id),
+    getAchievements: () => ACHIEVEMENTS.map(a => a.id),
+    scoreFree,
+    setLang: (lang) => {
+      if (lang === 'zh' || lang === 'en') {
+        state.lang = lang;
+        store.lang = lang;
+        saveStore();
+        rerenderCurrentScreen();
+      }
+    },
+    exportScenarioPack,
+    importScenarioPack
+  };
+
+  renderHome();
+})();
+</script>
+</body>
+</html>
