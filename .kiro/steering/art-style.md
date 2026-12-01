@@ -1,21 +1,22 @@
-# Art Style & UI Steering — Witch's Gothic Storybook (v6.0)
+# Art Style & UI Steering — 3D Witch-Gothic (v7.0)
 
-> Updated 2026-12-01 for v6.0. Replaces the v5.x "Midnight Neon" direction.
-> Single source of truth. The game must look like one hand-drawn Halloween
-> picture book: every scene illustration and both lead characters share the
-> same ink linework and the same candlelit palette.
+> Updated 2026-12-01 for v7.0. Replaces the v6.0 storybook direction (flat
+> SVG characters on illustrations still read as stickers).
+> Single source of truth. The game must look like one 3D-rendered Halloween
+> movie: every scene is a single 3D still with the characters rendered
+> inside the same candlelight, the same fog, the same reflective floor.
 
 ## Style definition
-- **Witch's Gothic Storybook** — dark gothic storybook illustration in the
-  spirit of Tim Burton / Don't Starve: bold dark ink linework, warm
-  candlelight amber against deep midnight plum. Cozy haunted apothecary /
+- **3D Witch-Gothic** — Pixar / Tim Burton style 3D-stylized Witch-Gothic:
+  soft 3D forms, warm candlelight amber against deep midnight plum,
+  volumetric fog, reflective stone floors. Cozy haunted apothecary /
   manor vibe, never gory.
-- **Storybook identity**: Xiao Cu is a vinegar-jar spirit — a witch's potion
-  bottle with a hanging "醋" paper tag. A Yu is her little wizard / familiar
-  (round head, blue stick figure, tiny witch hat with a gold band outside
-  the finale; in the finale he reveals the same brown vinegar-jar costume).
-  "Coaxing" is "brewing a potion"; the emotion translation is a spell
-  translation. The Costume theme is the characters' outfits, not a skin.
+- **3D identity**: Xiao Cu is a vinegar-jar spirit — a 3D ceramic vinegar
+  jar with a pink bow and pink ruffled dress. A Yu is her little wizard /
+  familiar (dark blue robes, round head, tiny witch hat with a gold band
+  outside the finale; in the finale he reveals the same brown vinegar-jar
+  costume). "Coaxing" is "brewing a potion"; the emotion translation is a
+  spell translation. The Costume theme is the characters' outfits, not a skin.
 
 ## Color Palette
 - **Storybook Base**: deep plum (`#1e1133` → `#2a1848` → `#0d0718`),
@@ -36,11 +37,16 @@
   keywords (`.kw-gold`, `.kw-pink`, `.kw-cyan`, `.kw-orange`), coloured speech
   bubbles (blue left for 阿屿, pink right for 小醋）, key lines in white text
   with a dark outline, black summary card at the end.
-- Stage: one full 16:9 storybook illustration per scene (desktop max-height
-  360px, double gold storybook frame + vignette), characters composited IN the
-  illustration standing on its floor, with hand-drawn ground shadows and a
-  warm candlelight drop-shadow. Mobile locks the stage to 136px with a
-  bottom-anchored crop so the floor and characters stay visible.
+- Stage: one full 16:9 3D still per scene — the characters are rendered
+  INSIDE the image (same light, same floor, zero sticker effect). Desktop
+  visual-novel layout: the stage breaks out to ~1000px wide with the
+  caption + dialogue bubbles overlaid on its bottom third over a dark
+  gradient; story text sits above the stage. Mobile locks the stage to
+  ~200px with the dialogue stacked below it. Home: 3D hero + a 6-scene
+  thumbnail gallery. Live feedback: a 34px dynamic mini jar in the sticky
+  HUD (liquid level, bubbles, lid tilt) + stage atmosphere overlays
+  (golden dust ≤25, red vignette + rising bubbles + shake ≥70); cold war
+  and SSS ending swap in their own dedicated 3D stills.
 - Stage punchline caption: bottom-anchored bold white subtitle with dark
   stroke outline (4-way `text-shadow`) over the stage.
 - Ending rank: a wax-seal stamp (deep red wax, organic oval, gold serif
@@ -53,12 +59,13 @@
   (`position: sticky`, top 0).
 
 ## Technical Constraints
-- 7 scene backgrounds are AI-generated hand-drawn storybook WebP
-  illustrations (800x450, empty sets, no people, no text, clear lower-third
-  floor for the characters), inlined as data URIs. The two leads Xiao Cu ×
-  A Yu and all dynamic interaction are original inline SVG. All styling is
-  inline CSS; all logic is inline JS. Zero external requests, no webfonts.
-- Single file must stay ≤ 800 KB (v6.0: 725 KB).
+- 9 scene images are AI-generated 3D-rendered Witch-Gothic WebP stills
+  (800x450, characters in-scene, no text, faces in the top 60% so the
+  dialogue overlay never covers them), inlined as data URIs. The live
+  vinegar feedback (mini jar, atmosphere overlays) is original inline
+  SVG/CSS. All styling is inline CSS; all logic is inline JS. Zero
+  external requests, no webfonts.
+- Single file must stay ≤ 800 KB (v7.0: 735 KB).
 - Mobile-first single-column flow below `560px`, centered `780px` max-width
   container on desktop.
 - Copy rules: short sentences, plain words, one joke per scene at most.
@@ -71,3 +78,9 @@
   stage, characters composited in-scene) after the player judged the photo
   strip + flat SVG characters "sticker-like" and asked for a distinct style
   of the game's own, e.g. witch — not a cyberpunk reskin.
+- Round 7 gap (2026-12-01): v6.0's hand-drawn storybook backdrops still
+  left the flat SVG characters reading as stickers pasted on a picture, and
+  the page stayed text-led. Closed in v7.0 (9 integrated 3D stills with the
+  characters rendered inside the light + visual-novel stage + HUD mini jar)
+  after the player compared it with the approved cyberpunk game and asked
+  for the same integrated 3D scene feel.

@@ -4,7 +4,7 @@ A single-file HTML5 Halloween mini-game for **Kiroween 2026 (Costume Contest)**.
 Play as A Yu: coax Xiao Cu, a jealous vinegar-jar spirit, through 6 haunted-house
 scenes on Halloween night. One run takes 2–3 minutes.
 
-Current version: **v6.0** — bilingual EN/ZH UI, JSON scenario packs, Witch's Gothic Storybook art (hand-drawn ink storybook illustrations, 16:9 stage, wax-seal rank stamp); independently verified 56/56 checks (both languages, mobile + desktop).
+Current version: **v7.0** — bilingual EN/ZH UI, JSON scenario packs, 3D Witch-Gothic art (9 integrated 3D-rendered scenes, characters rendered inside the scene's own candlelight, visual-novel stage, wax-seal rank stamp); independently verified 64/64 checks (both languages, mobile + desktop).
 
 ## How to play
 - Each scene gives you 3 replies — pick one — or type your own line in the
@@ -27,7 +27,7 @@ Works in any modern browser on mobile and desktop. Sound effects are
 optional WebAudio blips, off by default.
 
 ## Tech notes
-- One file, zero external requests: no font CDN, no third-party JS. The 7 scene backgrounds are AI-generated hand-drawn gothic storybook WebP illustrations (empty sets, no people in frame) inlined as data URIs; the two leads Xiao Cu × A Yu and all dynamic interaction are original inline SVG. All styling is inline CSS; all logic is inline JS.
+- One file, zero external requests: no font CDN, no third-party JS. The 9 scene images are AI-generated 3D-rendered Witch-Gothic stills (800×450 WebP, the two leads rendered inside each scene's own candlelight) inlined as data URIs; live vinegar feedback is a 34px dynamic mini jar in the sticky HUD (liquid level, bubbles, lid tilt) plus stage atmosphere overlays. All styling is inline CSS; all logic is inline JS.
 - No backend, no accounts, no tracking. Achievements and best rank persist
   in `localStorage` only.
 - Kiro project layout: design spec in `.kiro/spec.md`, character and art-style
@@ -43,4 +43,4 @@ optional WebAudio blips, off by default.
   input + a meter + true translation + ranks + challenge code) is the creator's
   own proven game loop, reused as a design pattern — the implementation and
   the words are all new.
-- **New mechanics:** hell mode with a per-round timer, 7 achievements, and hand-drawn gothic storybook stage illustrations (AI-generated ink illustrations with the original SVG characters composited in-scene).
+- **New mechanics:** hell mode with a per-round timer, 7 achievements, and 3D Witch-Gothic stage stills (AI-generated 3D renders with the characters inside the scene) + visual-novel layout (dialogue overlaid on the stage, hero + 6-scene thumbnail gallery on home).
