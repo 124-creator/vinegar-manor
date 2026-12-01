@@ -1,8 +1,8 @@
 # Vinegar Manor · 醋坛鬼屋 — Devpost Submission Copy (English)
 
 > Category: **Costume Contest** | Kiroween 2026
-> Demo video: (YouTube link — to add after upload)
-> Playable link: (GitHub Pages link — to add after deploy)
+> Demo video: https://www.youtube.com/watch?v=Ip4d5Lr4Hro
+> Playable link: https://124-creator.github.io/vinegar-manor/
 
 ## What it is
 
